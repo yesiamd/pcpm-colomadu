@@ -1,5 +1,5 @@
 from rest_framework import viewsets, filters
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.pagination import PageNumberPagination
 
 from .models import (
@@ -63,10 +63,19 @@ class AgendaViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
 
 
+
 class PesanMasukViewSet(viewsets.ModelViewSet):
-    queryset = PesanMasuk.objects.all()
+    queryset = PesanMasuk.objects.all().order_by("-waktu_kirim")
     serializer_class = PesanMasukSerializer
-    permission_classes = [AllowAny]
+
+    def get_permissions(self):
+        if self.action == "create":
+            permission_classes = [AllowAny]
+        else:
+            permission_classes = [IsAdminUser]
+
+        return [permission() for permission in permission_classes]
+
 
 
 class TautanTerkaitViewSet(viewsets.ReadOnlyModelViewSet):
