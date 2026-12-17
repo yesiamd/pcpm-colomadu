@@ -2,8 +2,11 @@
 from django.contrib import admin
 from .models import (
     ProfilOrganisasi,
+    AngkaPenting,
     Bidang,
+    Pengurus,
     Anggota,
+    Layanan,
     Berita,
     Agenda,
     PesanMasuk,
@@ -13,27 +16,46 @@ from .models import (
 
 @admin.register(ProfilOrganisasi)
 class ProfilOrganisasiAdmin(admin.ModelAdmin):
-    list_display = ("nama", "wilayah", "periode_kepengurusan")
-    search_fields = ("nama", "wilayah")
+    list_display = ("nama", "nama_singkat", "jenis", "wilayah")
+    search_fields = ("nama", "nama_singkat")
+
+
+@admin.register(AngkaPenting)
+class AngkaPentingAdmin(admin.ModelAdmin):
+    list_display = ("label", "nilai", "urutan")
+    list_display_links = ("label",)
 
 
 @admin.register(Bidang)
 class BidangAdmin(admin.ModelAdmin):
-    list_display = ("nama", "penanggung_jawab")
+    list_display = ("nama", "penanggung_jawab", "urutan")
     search_fields = ("nama", "penanggung_jawab")
+
+
+@admin.register(Pengurus)
+class PengurusAdmin(admin.ModelAdmin):
+    list_display = ("nama", "jabatan", "periode", "bidang")
+    search_fields = ("nama", "jabatan")
 
 
 @admin.register(Anggota)
 class AnggotaAdmin(admin.ModelAdmin):
     list_display = ("nama", "jabatan", "bidang")
-    list_filter = ("bidang",)
     search_fields = ("nama", "jabatan")
+
+
+@admin.register(Layanan)
+class LayananAdmin(admin.ModelAdmin):
+    list_display = ("nama", "aktif", "urutan")
+    list_filter = ("aktif",)
+    search_fields = ("nama",)
 
 
 @admin.register(Berita)
 class BeritaAdmin(admin.ModelAdmin):
-    list_display = ("judul", "tanggal_publikasi", "dibuat_pada")
-    search_fields = ("judul",)
+    list_display = ("judul", "status", "tanggal_terbit")
+    list_filter = ("status",)
+    search_fields = ("judul", "ringkasan")
 
 
 @admin.register(Agenda)
@@ -41,14 +63,18 @@ class AgendaAdmin(admin.ModelAdmin):
     list_display = ("nama_kegiatan", "tanggal", "lokasi")
     search_fields = ("nama_kegiatan", "lokasi")
 
+
+
 @admin.register(PesanMasuk)
 class PesanMasukAdmin(admin.ModelAdmin):
-    list_display = ("nama", "email", "subjek", "dibaca", "dibuat_pada")
+    list_display = ("nama", "email", "subjek", "waktu_kirim", "sudah_dibaca")
+    list_filter = ("sudah_dibaca",)
     search_fields = ("nama", "email", "subjek")
-    list_filter = ("dibaca",)
 
 
 @admin.register(TautanTerkait)
 class TautanTerkaitAdmin(admin.ModelAdmin):
     list_display = ("nama", "url", "urutan")
+
     search_fields = ("nama",)
+
