@@ -45,7 +45,7 @@ class BeritaPagination(PageNumberPagination):
     max_page_size = 30
 
 class BeritaViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Berita.objects.filter(status="terbit").order_by("-tanggal_terbit")
+    queryset = Berita.objects.published().order_by("-tanggal_terbit")
     serializer_class = BeritaSerializer
     permission_classes = [AllowAny]
 
