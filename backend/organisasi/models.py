@@ -1,5 +1,6 @@
 
 from django.db import models
+from django.utils.text import slugify
 
 
 class ProfilOrganisasi(models.Model):
@@ -27,6 +28,11 @@ class ProfilOrganisasi(models.Model):
     class Meta:
         verbose_name = "Profil Organisasi"
         verbose_name_plural = "Profil Organisasi"
+
+    def save(self, *args, **kwargs):
+        if not self.pk and ProfilOrganisasi.objects.exists():
+            raise ValueError("Profil organisasi hanya boleh satu.")
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.nama
@@ -69,7 +75,14 @@ class Anggota(models.Model):
 
 
 class Berita(models.Model):
+    STATUS_CHOICES = [
+        ("draft", "Draft"),
+        ("terbit", "Terbit"),
+    ]
+
     judul = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=220, unique=True, blank=True)
+    ringkasan = models.TextField(blank=True)
     isi = models.TextField()
     gambar = models.ImageField(
         upload_to="berita/",
@@ -77,11 +90,22 @@ class Berita(models.Model):
         null=True
     )
     sumber_url = models.URLField(blank=True)
+    status = models.CharField(
+        max_length=10,
+        choices=STATUS_CHOICES,
+        default="draft"
+    )
     tanggal_publikasi = models.DateField(null=True, blank=True)
     dibuat_pada = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["-tanggal_publikasi", "-dibuat_pada"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.judul)
+
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.judul
@@ -91,6 +115,8 @@ class Agenda(models.Model):
     nama_kegiatan = models.CharField(max_length=200)
     deskripsi = models.TextField(blank=True)
     tanggal = models.DateField(null=True, blank=True)
+    waktu_mulai = models.TimeField(null=True, blank=True)
+    waktu_selesai = models.TimeField(null=True, blank=True)
     lokasi = models.CharField(max_length=200, blank=True)
 
     class Meta:
@@ -98,3 +124,31 @@ class Agenda(models.Model):
 
     def __str__(self):
         return self.nama_kegiatan
+
+
+class PesanMasuk(models.Model):
+    nama = models.CharField(max_length=150)
+    email = models.EmailField()
+    subjek = models.CharField(max_length=200)
+    pesan = models.TextField()
+    dibaca = models.BooleanField(default=False)
+    dibuat_pada = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-dibuat_pada"]
+
+    def __str__(self):
+        return self.subjek
+
+
+class TautanTerkait(models.Model):
+    nama = models.CharField(max_length=150)
+    url = models.URLField()
+    deskripsi = models.CharField(max_length=250, blank=True)
+    urutan = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["urutan", "nama"]
+
+    def __str__(self):
+        return self.nama

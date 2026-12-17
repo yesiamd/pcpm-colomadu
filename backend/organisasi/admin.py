@@ -6,6 +6,8 @@ from .models import (
     Anggota,
     Berita,
     Agenda,
+    PesanMasuk,
+    TautanTerkait,
 )
 
 
@@ -38,3 +40,15 @@ class BeritaAdmin(admin.ModelAdmin):
 class AgendaAdmin(admin.ModelAdmin):
     list_display = ("nama_kegiatan", "tanggal", "lokasi")
     search_fields = ("nama_kegiatan", "lokasi")
+
+@admin.register(PesanMasuk)
+class PesanMasukAdmin(admin.ModelAdmin):
+    list_display = ("nama", "email", "subjek", "dibaca", "dibuat_pada")
+    search_fields = ("nama", "email", "subjek")
+    list_filter = ("dibaca",)
+
+
+@admin.register(TautanTerkait)
+class TautanTerkaitAdmin(admin.ModelAdmin):
+    list_display = ("nama", "url", "urutan")
+    search_fields = ("nama",)
