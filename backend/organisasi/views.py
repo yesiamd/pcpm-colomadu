@@ -1,6 +1,6 @@
-
-from rest_framework import viewsets
+from rest_framework import viewsets, filters
 from rest_framework.permissions import AllowAny
+from rest_framework.pagination import PageNumberPagination
 
 from .models import (
     ProfilOrganisasi,
@@ -39,12 +39,22 @@ class AnggotaViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Anggota.objects.all()
     serializer_class = AnggotaSerializer
     permission_classes = [AllowAny]
-
+class BeritaPagination(PageNumberPagination):
+    page_size = 6
+    page_size_query_param = "page_size"
+    max_page_size = 30
 
 class BeritaViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Berita.objects.filter(status="terbit")
+    queryset = Berita.objects.filter(status="terbit").order_by("-tanggal_terbit")
     serializer_class = BeritaSerializer
     permission_classes = [AllowAny]
+
+    # Pagination berita
+    pagination_class = BeritaPagination
+
+    # Search berita
+    filter_backends = [filters.SearchFilter]
+    search_fields = ["judul", "ringkasan", "isi"]
 
 
 class AgendaViewSet(viewsets.ReadOnlyModelViewSet):
