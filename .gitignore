@@ -25,3 +25,17 @@ staticfiles/
 
 # Editor
 .vscode/
+# Node.js
+node_modules/
+frontend/node_modules/
+
+# Build output
+frontend/dist/
+
+# Vite
+frontend/.vite/
+
+# Environment frontend
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
