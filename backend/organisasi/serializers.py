@@ -1,9 +1,13 @@
 
 from rest_framework import serializers
+
 from .models import (
     ProfilOrganisasi,
+    AngkaPenting,
     Bidang,
+    Pengurus,
     Anggota,
+    Layanan,
     Berita,
     Agenda,
     PesanMasuk,
@@ -11,7 +15,15 @@ from .models import (
 )
 
 
+class AngkaPentingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AngkaPenting
+        fields = "__all__"
+
+
 class ProfilOrganisasiSerializer(serializers.ModelSerializer):
+    angka_penting = AngkaPentingSerializer(many=True, read_only=True)
+
     class Meta:
         model = ProfilOrganisasi
         fields = "__all__"
@@ -23,10 +35,28 @@ class BidangSerializer(serializers.ModelSerializer):
         fields = "__all__"
 
 
+class PengurusSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Pengurus
+        fields = "__all__"
+
+
 class AnggotaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Anggota
         fields = "__all__"
+
+
+class LayananSerializer(serializers.ModelSerializer):
+    gambar = serializers.ImageField(
+        required=False,
+        allow_null=True
+    )
+
+    class Meta:
+        model = Layanan
+        fields = "__all__"
+        read_only_fields = ["id", "dibuat_pada", "diperbarui_pada"]
 
 
 class BeritaSerializer(serializers.ModelSerializer):
@@ -60,12 +90,12 @@ class AgendaSerializer(serializers.ModelSerializer):
         if waktu_mulai and waktu_selesai:
             if waktu_selesai < waktu_mulai:
                 raise serializers.ValidationError({
-                    "waktu_selesai": "Waktu selesai tidak boleh lebih awal dari waktu mulai."
+                    "waktu_selesai": (
+                        "Waktu selesai tidak boleh lebih awal dari waktu mulai."
+                    )
                 })
 
         return data
-
-
 
 
 class PesanMasukSerializer(serializers.ModelSerializer):
@@ -78,7 +108,6 @@ class PesanMasukSerializer(serializers.ModelSerializer):
         fields = super().get_fields()
         request = self.context.get("request")
 
-        # Pengunjung tidak boleh menentukan status pesan.
         if request and request.method == "POST":
             fields["sudah_dibaca"].read_only = True
 
@@ -91,7 +120,6 @@ class PesanMasukSerializer(serializers.ModelSerializer):
             )
 
         return value
-
 
 
 class TautanTerkaitSerializer(serializers.ModelSerializer):

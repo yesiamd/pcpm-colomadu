@@ -1,6 +1,7 @@
 
 from django.conf import settings
 from django.core.mail import send_mail
+from django.utils import timezone
 
 from rest_framework import viewsets, filters, status
 from rest_framework.permissions import AllowAny, IsAdminUser
@@ -15,7 +16,9 @@ from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from .models import (
     ProfilOrganisasi,
     Bidang,
+    Pengurus,
     Anggota,
+    Layanan,
     Berita,
     Agenda,
     PesanMasuk,
@@ -25,7 +28,9 @@ from .models import (
 from .serializers import (
     ProfilOrganisasiSerializer,
     BidangSerializer,
+    PengurusSerializer,
     AnggotaSerializer,
+    LayananSerializer,
     BeritaSerializer,
     AgendaSerializer,
     PesanMasukSerializer,
@@ -45,10 +50,23 @@ class BidangViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
 
 
+class PengurusViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Pengurus.objects.all()
+    serializer_class = PengurusSerializer
+    permission_classes = [AllowAny]
+
+
 class AnggotaViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Anggota.objects.all()
     serializer_class = AnggotaSerializer
     permission_classes = [AllowAny]
+
+
+class LayananViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Layanan.objects.filter(aktif=True)
+    serializer_class = LayananSerializer
+    permission_classes = [AllowAny]
+    lookup_field = "slug"
 
 
 class BeritaPagination(PageNumberPagination):
@@ -78,6 +96,19 @@ class AgendaViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Agenda.objects.all()
     serializer_class = AgendaSerializer
     permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        queryset = Agenda.objects.all()
+        waktu = self.request.query_params.get("waktu")
+        sekarang = timezone.now()
+
+        if waktu == "akan-datang":
+            return queryset.filter(waktu_mulai__gte=sekarang)
+
+        if waktu == "selesai":
+            return queryset.filter(waktu_selesai__lt=sekarang)
+
+        return queryset
 
 
 class PesanMasukThrottle(AnonRateThrottle):
