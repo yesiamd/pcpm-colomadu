@@ -19,6 +19,9 @@ class ProfilOrganisasiAdmin(admin.ModelAdmin):
     list_display = ("nama", "nama_singkat", "jenis", "wilayah")
     search_fields = ("nama", "nama_singkat")
 
+    def has_delete_permission(self, request, obj=None):
+        return False
+
 
 @admin.register(AngkaPenting)
 class AngkaPentingAdmin(admin.ModelAdmin):
