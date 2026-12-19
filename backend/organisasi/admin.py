@@ -52,13 +52,15 @@ class LayananAdmin(admin.ModelAdmin):
     list_display = ("nama", "aktif", "urutan")
     list_filter = ("aktif",)
     search_fields = ("nama",)
-
+    prepopulated_fields = {"slug": ("nama",)}
 
 @admin.register(Berita)
 class BeritaAdmin(admin.ModelAdmin):
     list_display = ("judul", "status", "tanggal_terbit")
     list_filter = ("status",)
     search_fields = ("judul", "ringkasan")
+    prepopulated_fields = {"slug": ("judul",)}
+    date_hierarchy = "tanggal_terbit"
 
 
 @admin.register(Agenda)
@@ -71,6 +73,21 @@ class PesanMasukAdmin(admin.ModelAdmin):
     list_display = ("nama", "email", "subjek", "waktu_kirim", "sudah_dibaca")
     list_filter = ("sudah_dibaca",)
     search_fields = ("nama", "email", "subjek")
+
+    readonly_fields = (
+        "nama",
+        "email",
+        "subjek",
+        "pesan",
+        "waktu_kirim",
+        "sudah_dibaca",
+    )
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(TautanTerkait)
