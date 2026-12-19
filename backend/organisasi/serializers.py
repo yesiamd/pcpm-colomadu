@@ -40,6 +40,25 @@ class AgendaSerializer(serializers.ModelSerializer):
         model = Agenda
         fields = "__all__"
 
+    def validate(self, data):
+        waktu_mulai = data.get(
+            "waktu_mulai",
+            getattr(self.instance, "waktu_mulai", None)
+        )
+
+        waktu_selesai = data.get(
+            "waktu_selesai",
+            getattr(self.instance, "waktu_selesai", None)
+        )
+
+        if waktu_mulai and waktu_selesai:
+            if waktu_selesai < waktu_mulai:
+                raise serializers.ValidationError({
+                    "waktu_selesai": "Waktu selesai tidak boleh lebih awal dari waktu mulai."
+                })
+
+        return data
+
 
 
 class PesanMasukSerializer(serializers.ModelSerializer):
