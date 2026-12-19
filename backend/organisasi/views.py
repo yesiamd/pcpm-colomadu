@@ -1,9 +1,16 @@
+
 from django.conf import settings
 from django.core.mail import send_mail
 
-from rest_framework import viewsets, filters
+from rest_framework import viewsets, filters, status
 from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.pagination import PageNumberPagination
+from rest_framework.mixins import CreateModelMixin
+from rest_framework.viewsets import GenericViewSet
+from rest_framework.decorators import action
+from rest_framework.response import Response
+from rest_framework.throttling import AnonRateThrottle
+
 from .models import (
     ProfilOrganisasi,
     Bidang,
@@ -41,20 +48,19 @@ class AnggotaViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Anggota.objects.all()
     serializer_class = AnggotaSerializer
     permission_classes = [AllowAny]
+
+
 class BeritaPagination(PageNumberPagination):
     page_size = 6
     page_size_query_param = "page_size"
     max_page_size = 30
 
+
 class BeritaViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Berita.objects.published().order_by("-tanggal_terbit")
     serializer_class = BeritaSerializer
     permission_classes = [AllowAny]
-
-    # Pagination berita
     pagination_class = BeritaPagination
-
-    # Search berita
     filter_backends = [filters.SearchFilter]
     search_fields = ["judul", "ringkasan", "isi"]
 
@@ -65,18 +71,15 @@ class AgendaViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
 
 
+class PesanMasukThrottle(AnonRateThrottle):
+    scope = "pesan_masuk"
 
-class PesanMasukViewSet(viewsets.ModelViewSet):
-    queryset = PesanMasuk.objects.all().order_by("-waktu_kirim")
+
+class PesanPublikViewSet(CreateModelMixin, GenericViewSet):
+    queryset = PesanMasuk.objects.all()
     serializer_class = PesanMasukSerializer
-
-    def get_permissions(self):
-        if self.action == "create":
-            permission_classes = [AllowAny]
-        else:
-            permission_classes = [IsAdminUser]
-
-        return [permission() for permission in permission_classes]
+    permission_classes = [AllowAny]
+    throttle_classes = [PesanMasukThrottle]
 
     def perform_create(self, serializer):
         pesan = serializer.save()
@@ -102,6 +105,25 @@ Waktu    : {pesan.waktu_kirim}
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=["colomadupcpm@gmail.com"],
             fail_silently=False,
+        )
+
+
+class PesanKelolaViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = PesanMasuk.objects.all().order_by("-waktu_kirim")
+    serializer_class = PesanMasukSerializer
+    permission_classes = [IsAdminUser]
+
+    @action(detail=True, methods=["post"], url_path="tandai-dibaca")
+    def tandai_dibaca(self, request, pk=None):
+        pesan = self.get_object()
+        pesan.sudah_dibaca = True
+        pesan.save(update_fields=["sudah_dibaca"])
+
+        return Response(
+            {
+                "message": "Pesan berhasil ditandai sudah dibaca."
+            },
+            status=status.HTTP_200_OK,
         )
 
 

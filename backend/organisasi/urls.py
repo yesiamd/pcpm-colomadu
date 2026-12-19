@@ -1,12 +1,15 @@
 
+from django.urls import path, include
 from rest_framework.routers import DefaultRouter
+
 from .views import (
     ProfilOrganisasiViewSet,
     BidangViewSet,
     AnggotaViewSet,
     BeritaViewSet,
     AgendaViewSet,
-    PesanMasukViewSet,
+    PesanPublikViewSet,
+    PesanKelolaViewSet,
     TautanTerkaitViewSet,
 )
 
@@ -17,7 +20,10 @@ router.register("bidang", BidangViewSet, basename="bidang")
 router.register("anggota", AnggotaViewSet, basename="anggota")
 router.register("berita", BeritaViewSet, basename="berita")
 router.register("agenda", AgendaViewSet, basename="agenda")
-router.register("pesan-masuk", PesanMasukViewSet, basename="pesan-masuk")
+router.register("pesan", PesanPublikViewSet, basename="pesan")
+router.register("kelola/pesan", PesanKelolaViewSet, basename="kelola-pesan")
 router.register("tautan", TautanTerkaitViewSet, basename="tautan")
 
-urlpatterns = router.urls
+urlpatterns = [
+    path("", include(router.urls)),
+]
