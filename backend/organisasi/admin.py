@@ -60,9 +60,7 @@ class BeritaAdmin(admin.ModelAdmin):
 
 @admin.register(Agenda)
 class AgendaAdmin(admin.ModelAdmin):
-    list_display = ("nama_kegiatan", "tanggal", "lokasi")
-    search_fields = ("nama_kegiatan", "lokasi")
-
+    list_display = ("nama_kegiatan", "waktu_mulai", "waktu_selesai", "lokasi")
 
 
 @admin.register(PesanMasuk)

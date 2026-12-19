@@ -358,21 +358,23 @@ class Agenda(models.Model):
     nama_kegiatan = models.CharField(max_length=200)
     deskripsi = models.TextField(blank=True)
 
-    tanggal = models.DateField(null=True, blank=True)
-
     waktu_mulai = models.DateTimeField(
         null=True,
         blank=True,
         help_text="Tanggal dan waktu mulai kegiatan."
     )
 
-    waktu_selesai = models.TimeField(null=True, blank=True)
+    waktu_selesai = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="Tanggal dan waktu selesai kegiatan."
+    )
 
     lokasi = models.CharField(max_length=200, blank=True)
     keterangan = models.TextField(blank=True)
 
     class Meta:
-        ordering = ["waktu_mulai", "tanggal"]
+        ordering = ["waktu_mulai"]
         verbose_name = "Agenda"
         verbose_name_plural = "Agenda"
 
