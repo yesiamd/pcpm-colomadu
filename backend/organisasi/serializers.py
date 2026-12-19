@@ -61,6 +61,7 @@ class AgendaSerializer(serializers.ModelSerializer):
 
 
 
+
 class PesanMasukSerializer(serializers.ModelSerializer):
     class Meta:
         model = PesanMasuk
@@ -76,6 +77,15 @@ class PesanMasukSerializer(serializers.ModelSerializer):
             fields["sudah_dibaca"].read_only = True
 
         return fields
+
+    def validate_pesan(self, value):
+        if len(value.strip()) < 10:
+            raise serializers.ValidationError(
+                "Pesan harus berisi minimal 10 karakter."
+            )
+
+        return value
+
 
 
 class TautanTerkaitSerializer(serializers.ModelSerializer):
