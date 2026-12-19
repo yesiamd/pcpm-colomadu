@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -14,22 +15,13 @@ db.sqlite3
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # Media uploads
 media/
 
+# Static files
+staticfiles/
+
 # Editor
 .vscode/
-# Environment variables
-.env
-.env.*
-
-# Virtual environment
-.venv/
-
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Local database
-db.sqlite3
