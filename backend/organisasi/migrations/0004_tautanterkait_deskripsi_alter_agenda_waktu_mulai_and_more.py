@@ -11,16 +11,6 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.AddField(
-            model_name='tautanterkait',
-            name='deskripsi',
-            field=models.CharField(blank=True, max_length=250),
-        ),
-        migrations.AddField(
-            model_name='agenda',
-            name='waktu_selesai',
-            field=models.TimeField(blank=True, null=True),
-        ),
         migrations.AlterField(
             model_name='agenda',
             name='waktu_mulai',

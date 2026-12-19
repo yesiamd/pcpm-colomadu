@@ -32,37 +32,7 @@ class Migration(migrations.Migration):
                 'ordering': ['urutan', 'nama'],
             },
         ),
-        migrations.CreateModel(
-            name='PesanMasuk',
-            fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nama', models.CharField(max_length=150)),
-                ('email', models.EmailField(max_length=254)),
-                ('subjek', models.CharField(max_length=200)),
-                ('pesan', models.TextField()),
-                ('waktu_kirim', models.DateTimeField(auto_now_add=True)),
-                ('sudah_dibaca', models.BooleanField(default=False)),
-            ],
-            options={
-                'verbose_name': 'Pesan Masuk',
-                'verbose_name_plural': 'Pesan Masuk',
-                'ordering': ['-waktu_kirim'],
-            },
-        ),
-        migrations.CreateModel(
-            name='TautanTerkait',
-            fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nama', models.CharField(max_length=150)),
-                ('url', models.URLField()),
-                ('urutan', models.PositiveIntegerField(default=0)),
-            ],
-            options={
-                'verbose_name': 'Tautan Terkait',
-                'verbose_name_plural': 'Tautan Terkait',
-                'ordering': ['urutan', 'nama'],
-            },
-        ),
+        
         migrations.AlterModelOptions(
             name='agenda',
             options={'ordering': ['waktu_mulai', 'tanggal'], 'verbose_name': 'Agenda', 'verbose_name_plural': 'Agenda'},
@@ -84,26 +54,7 @@ class Migration(migrations.Migration):
             name='keterangan',
             field=models.TextField(blank=True),
         ),
-        migrations.AddField(
-            model_name='agenda',
-            name='waktu_mulai',
-            field=models.DateTimeField(blank=True, help_text='Isi jika jam kegiatan diketahui. Jangan mengarang jam kegiatan.', null=True),
-        ),
-        migrations.AddField(
-            model_name='berita',
-            name='ringkasan',
-            field=models.CharField(blank=True, max_length=300),
-        ),
-        migrations.AddField(
-            model_name='berita',
-            name='slug',
-            field=models.SlugField(blank=True, max_length=220, null=True, unique=True),
-        ),
-        migrations.AddField(
-            model_name='berita',
-            name='status',
-            field=models.CharField(choices=[('draf', 'Draf'), ('terbit', 'Terbit')], default='draf', max_length=10),
-        ),
+        
         migrations.AddField(
             model_name='berita',
             name='tanggal_terbit',
