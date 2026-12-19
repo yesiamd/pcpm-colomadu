@@ -7,6 +7,7 @@ from .views import (
     BidangViewSet,
     AnggotaViewSet,
     BeritaViewSet,
+    KelolaBeritaViewSet,
     AgendaViewSet,
     PesanPublikViewSet,
     PesanKelolaViewSet,
@@ -19,6 +20,7 @@ router.register("profil", ProfilOrganisasiViewSet, basename="profil")
 router.register("bidang", BidangViewSet, basename="bidang")
 router.register("anggota", AnggotaViewSet, basename="anggota")
 router.register("berita", BeritaViewSet, basename="berita")
+router.register("kelola/berita", KelolaBeritaViewSet, basename="kelola-berita")
 router.register("agenda", AgendaViewSet, basename="agenda")
 router.register("pesan", PesanPublikViewSet, basename="pesan")
 router.register("kelola/pesan", PesanKelolaViewSet, basename="kelola-pesan")

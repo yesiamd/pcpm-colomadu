@@ -10,6 +10,7 @@ from rest_framework.viewsets import GenericViewSet
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 
 from .models import (
     ProfilOrganisasi,
@@ -60,9 +61,17 @@ class BeritaViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Berita.objects.published().order_by("-tanggal_terbit")
     serializer_class = BeritaSerializer
     permission_classes = [AllowAny]
+    lookup_field = "slug"
     pagination_class = BeritaPagination
     filter_backends = [filters.SearchFilter]
-    search_fields = ["judul", "ringkasan", "isi"]
+    search_fields = ["judul", "isi"]
+
+
+class KelolaBeritaViewSet(viewsets.ModelViewSet):
+    queryset = Berita.objects.all().order_by("-dibuat_pada")
+    serializer_class = BeritaSerializer
+    permission_classes = [IsAdminUser]
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
 
 
 class AgendaViewSet(viewsets.ReadOnlyModelViewSet):
@@ -120,9 +129,7 @@ class PesanKelolaViewSet(viewsets.ReadOnlyModelViewSet):
         pesan.save(update_fields=["sudah_dibaca"])
 
         return Response(
-            {
-                "message": "Pesan berhasil ditandai sudah dibaca."
-            },
+            {"message": "Pesan berhasil ditandai sudah dibaca."},
             status=status.HTTP_200_OK,
         )
 

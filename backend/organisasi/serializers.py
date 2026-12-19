@@ -30,9 +30,15 @@ class AnggotaSerializer(serializers.ModelSerializer):
 
 
 class BeritaSerializer(serializers.ModelSerializer):
+    gambar = serializers.ImageField(
+        required=False,
+        allow_null=True
+    )
+
     class Meta:
         model = Berita
         fields = "__all__"
+        read_only_fields = ["id", "dibuat_pada"]
 
 
 class AgendaSerializer(serializers.ModelSerializer):
