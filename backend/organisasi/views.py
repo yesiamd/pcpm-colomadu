@@ -1,7 +1,9 @@
+from django.conf import settings
+from django.core.mail import send_mail
+
 from rest_framework import viewsets, filters
 from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.pagination import PageNumberPagination
-
 from .models import (
     ProfilOrganisasi,
     Bidang,
@@ -76,6 +78,31 @@ class PesanMasukViewSet(viewsets.ModelViewSet):
 
         return [permission() for permission in permission_classes]
 
+    def perform_create(self, serializer):
+        pesan = serializer.save()
+
+        subject = f"Pesan Baru dari Website PCPM: {pesan.subjek}"
+
+        message = f"""
+Ada pesan baru dari website PCPM Colomadu.
+
+Nama     : {pesan.nama}
+Email    : {pesan.email}
+Subjek   : {pesan.subjek}
+
+Isi Pesan:
+{pesan.pesan}
+
+Waktu    : {pesan.waktu_kirim}
+"""
+
+        send_mail(
+            subject=subject,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=["colomadupcpm@gmail.com"],
+            fail_silently=False,
+        )
 
 
 class TautanTerkaitViewSet(viewsets.ReadOnlyModelViewSet):
