@@ -1,13 +1,13 @@
 
 .dashboard-halaman {
   min-height: 75vh;
-  background: #f5f7f5;
+  background: var(--light-bg);
   padding-bottom: 50px;
 }
 
 .dashboard-header {
-  background: #16834a;
-  color: white;
+  background: linear-gradient(120deg, var(--primary-red), var(--dark-maroon));
+  color: var(--white);
   padding: 30px 5%;
   display: flex;
   justify-content: space-between;
@@ -26,16 +26,16 @@
 
 .dashboard-logout {
   padding: 11px 22px;
-  border: 1px solid white;
+  border: 1px solid var(--white);
   border-radius: 5px;
-  background: white;
-  color: #16834a;
+  background: var(--white);
+  color: var(--primary-red);
   font-weight: 600;
   cursor: pointer;
 }
 
 .dashboard-logout:hover {
-  background: #e8f5e9;
+  background: rgba(255, 255, 255, 0.85);
 }
 
 .dashboard-container {
@@ -52,21 +52,21 @@
 }
 
 .dashboard-box {
-  background: white;
+  background: var(--white);
   padding: 25px;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
-  border-left: 4px solid #16834a;
+  border-left: 4px solid var(--primary-red);
 }
 
 .dashboard-box h3 {
-  color: #666;
+  color: var(--text-muted);
   font-size: 15px;
   margin: 0 0 12px;
 }
 
 .dashboard-box p {
-  color: #16834a;
+  color: var(--primary-red);
   font-size: 30px;
   font-weight: bold;
   margin: 0;
@@ -81,28 +81,32 @@
 
 .dashboard-menu button {
   padding: 12px 22px;
-  border: 1px solid #16834a;
+  border: 1px solid var(--primary-red);
   border-radius: 5px;
-  background: white;
-  color: #16834a;
+  background: var(--white);
+  color: var(--primary-red);
   font-weight: 600;
   cursor: pointer;
 }
 
+.dashboard-menu button:hover {
+  background: rgba(210, 51, 66, 0.08);
+}
+
 .dashboard-menu button.aktif {
-  background: #16834a;
-  color: white;
+  background: var(--primary-red);
+  color: var(--white);
 }
 
 .dashboard-tabel {
-  background: white;
+  background: var(--white);
   padding: 25px;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
 }
 
 .dashboard-tabel h2 {
-  color: #26352b;
+  color: var(--text-dark);
   margin: 0 0 20px;
   font-size: 21px;
 }
@@ -121,19 +125,19 @@
 .dashboard-tabel th,
 .dashboard-tabel td {
   padding: 13px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border-color);
   text-align: left;
   font-size: 14px;
 }
 
 .dashboard-tabel th {
-  background: #e8f5e9;
-  color: #26352b;
+  background: rgba(210, 51, 66, 0.08);
+  color: var(--text-dark);
 }
 
 .dashboard-info {
   text-align: center;
-  color: #666;
+  color: var(--text-muted);
   padding: 30px 15px;
 }
 
@@ -153,7 +157,7 @@
 }
 
 .dashboard-pesan {
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border-color);
   border-radius: 7px;
   padding: 20px;
 }
@@ -166,21 +170,21 @@
 }
 
 .dashboard-pesan h3 {
-  color: #26352b;
+  color: var(--text-dark);
   margin: 0 0 8px;
 }
 
 .dashboard-pesan-header p {
-  color: #666;
+  color: var(--text-muted);
   margin: 0;
 }
 
 .dashboard-pesan small {
-  color: #888;
+  color: var(--text-muted);
 }
 
 .dashboard-isi-pesan {
-  color: #444;
+  color: var(--text-dark);
   line-height: 1.6;
   margin: 18px 0;
 }
@@ -210,13 +214,13 @@
   padding: 9px 14px;
   border: none;
   border-radius: 5px;
-  background: #16834a;
-  color: white;
+  background: var(--primary-red);
+  color: var(--white);
   cursor: pointer;
 }
 
 .dashboard-tandai:hover {
-  background: #116536;
+  background: var(--dark-maroon);
 }
 
 @media (max-width: 700px) {

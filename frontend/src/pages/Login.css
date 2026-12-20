@@ -5,13 +5,13 @@
   justify-content: center;
   align-items: center;
   padding: 40px 20px;
-  background: #f5f7f5;
+  background: var(--light-bg);
 }
 
 .login-card {
   width: 100%;
   max-width: 420px;
-  background: white;
+  background: var(--white);
   padding: 35px;
   border-radius: 10px;
   box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
@@ -24,13 +24,13 @@
 }
 
 .login-header h1 {
-  color: #16834a;
+  color: var(--dark-maroon);
   font-size: 28px;
   margin: 0 0 8px;
 }
 
 .login-header p {
-  color: #666;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -40,7 +40,7 @@
 }
 
 .login-form label {
-  color: #26352b;
+  color: var(--text-dark);
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -48,7 +48,7 @@
 .login-form input {
   padding: 13px;
   margin-bottom: 20px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border-color);
   border-radius: 5px;
   font: inherit;
   box-sizing: border-box;
@@ -56,23 +56,24 @@
 
 .login-form input:focus {
   outline: none;
-  border-color: #16834a;
-  box-shadow: 0 0 0 2px rgba(22, 131, 74, 0.12);
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 2px rgba(210, 51, 66, 0.12);
 }
 
 .login-form button {
   padding: 13px;
-  background: #16834a;
-  color: white;
+  background: var(--primary-red);
+  color: var(--white);
   border: none;
   border-radius: 5px;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .login-form button:hover {
-  background: #116536;
+  background: var(--dark-maroon);
 }
 
 .login-form button:disabled {

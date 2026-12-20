@@ -1,13 +1,13 @@
 
 .halaman-berita {
   min-height: 70vh;
-  background: #f5f7f5;
+  background: var(--light-bg);
   padding-bottom: 60px;
 }
 
 .berita-header {
-  background: #16834a;
-  color: white;
+  background: linear-gradient(120deg, var(--primary-red), var(--dark-maroon));
+  color: var(--white);
   padding: 55px 20px;
 }
 
@@ -38,18 +38,23 @@
 .berita-search input {
   flex: 1;
   padding: 12px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
 }
 
 .berita-search button,
 .berita-pagination button {
-  background: #16834a;
-  color: white;
+  background: var(--primary-red);
+  color: var(--white);
   border: none;
   padding: 12px 20px;
   border-radius: 6px;
   cursor: pointer;
+}
+
+.berita-search button:hover,
+.berita-pagination button:hover:not(:disabled) {
+  background: var(--dark-maroon);
 }
 
 .berita-pagination button:disabled {
@@ -64,7 +69,7 @@
 }
 
 .berita-card {
-  background: white;
+  background: var(--white);
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -82,25 +87,29 @@
 
 .berita-card-content h2 {
   font-size: 19px;
-  color: #26352b;
+  color: var(--text-dark);
 }
 
 .berita-card-content p {
-  color: #666;
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
 .berita-card-content a {
-  color: #16834a;
+  color: var(--primary-red);
   text-decoration: none;
   font-weight: 600;
+}
+
+.berita-card-content a:hover {
+  color: var(--dark-maroon);
 }
 
 .berita-info,
 .berita-kosong {
   text-align: center;
   padding: 45px 20px;
-  color: #555;
+  color: var(--text-muted);
 }
 
 .berita-pagination {
@@ -127,9 +136,8 @@
   }
 }
 
-
 .berita-tanggal {
-  color: #888;
+  color: var(--text-muted);
   font-size: 13px;
   margin-bottom: 10px;
 }
@@ -144,7 +152,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #e7eee9;
-  color: #16834a;
+  background: rgba(210, 51, 66, 0.08);
+  color: var(--primary-red);
   font-weight: 600;
 }

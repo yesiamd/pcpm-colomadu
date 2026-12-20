@@ -1,13 +1,13 @@
 
 .halaman-kontak {
   min-height: 70vh;
-  background: #f5f7f5;
+  background: var(--light-bg);
   padding-bottom: 60px;
 }
 
 .kontak-header {
-  background: #16834a;
-  color: white;
+  background: linear-gradient(120deg, var(--primary-red), var(--dark-maroon));
+  color: var(--white);
   text-align: center;
   padding: 55px 20px;
 }
@@ -34,18 +34,18 @@
 }
 
 .kontak-info h2 {
-  color: #26352b;
+  color: var(--dark-maroon);
 }
 
 .kontak-info p {
-  color: #666;
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
 .kontak-form {
   display: flex;
   flex-direction: column;
-  background: white;
+  background: var(--white);
   padding: 30px;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
@@ -54,14 +54,14 @@
 .kontak-form label {
   font-weight: 600;
   margin-bottom: 8px;
-  color: #26352b;
+  color: var(--text-dark);
 }
 
 .kontak-form input,
 .kontak-form textarea {
   padding: 12px;
   margin-bottom: 20px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border-color);
   border-radius: 5px;
   font: inherit;
   width: 100%;
@@ -71,8 +71,8 @@
 .kontak-form input:focus,
 .kontak-form textarea:focus {
   outline: none;
-  border-color: #16834a;
-  box-shadow: 0 0 0 2px rgba(22, 131, 74, 0.12);
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 2px rgba(210, 51, 66, 0.12);
 }
 
 /* Notifikasi */
@@ -114,18 +114,18 @@
 
 .sukses .status-icon {
   background: #16834a;
-  color: white;
+  color: var(--white);
 }
 
 .gagal .status-icon {
   background: #c62828;
-  color: white;
+  color: var(--white);
 }
 
 .kontak-form button {
   padding: 13px;
-  background: #16834a;
-  color: white;
+  background: var(--primary-red);
+  color: var(--white);
   border: none;
   border-radius: 5px;
   font-size: 16px;
@@ -135,7 +135,7 @@
 }
 
 .kontak-form button:hover {
-  background: #116536;
+  background: var(--dark-maroon);
 }
 
 .kontak-form button:disabled {

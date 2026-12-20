@@ -1,7 +1,7 @@
 
 .detail-berita {
   min-height: 70vh;
-  background: #f5f7f5;
+  background: var(--light-bg);
   padding: 40px 20px 60px;
 }
 
@@ -12,28 +12,32 @@
 
 .detail-berita-kembali {
   display: inline-block;
-  color: #16834a;
+  color: var(--primary-red);
   text-decoration: none;
   font-weight: 600;
   margin-bottom: 25px;
 }
 
+.detail-berita-kembali:hover {
+  color: var(--dark-maroon);
+}
+
 .detail-berita-artikel {
-  background: #fff;
+  background: var(--white);
   padding: 35px;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .detail-berita-artikel h1 {
-  color: #26352b;
+  color: var(--dark-maroon);
   font-size: 30px;
   line-height: 1.4;
   margin-top: 0;
 }
 
 .detail-berita-tanggal {
-  color: #777;
+  color: var(--text-muted);
   font-size: 14px;
   margin-bottom: 25px;
 }
@@ -47,7 +51,7 @@
 }
 
 .detail-berita-isi {
-  color: #444;
+  color: var(--text-dark);
   font-size: 16px;
   line-height: 1.8;
   white-space: pre-line;
@@ -56,11 +60,11 @@
 .detail-berita-sumber {
   margin-top: 30px;
   padding-top: 20px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--border-color);
 }
 
 .detail-berita-sumber a {
-  color: #16834a;
+  color: var(--primary-red);
 }
 
 .detail-berita-info {
@@ -72,11 +76,16 @@
   gap: 15px;
   padding: 20px;
   text-align: center;
+  color: var(--text-muted);
 }
 
 .detail-berita-info a {
-  color: #16834a;
+  color: var(--primary-red);
   text-decoration: none;
+}
+
+.detail-berita-info a:hover {
+  color: var(--dark-maroon);
 }
 
 @media (max-width: 600px) {
