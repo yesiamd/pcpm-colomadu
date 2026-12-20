@@ -1,103 +1,40 @@
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
-import MainLayout from './layouts/MainLayout'
+import MainLayout from './layouts/MainLayout.jsx'
 
-import Home from './pages/Home'
-import Profil from './pages/Profil'
-import Layanan from './pages/Layanan'
+import Home from './pages/Home.jsx'
+import Profil from './pages/Profil.jsx'
+import Layanan from './pages/Layanan.jsx'
 
-import Berita from './pages/Berita'
-import DetailBerita from './pages/DetailBerita'
-import Agenda from './pages/Agenda'
-import Kontak from './pages/Kontak'
-import Login from './pages/Login'
-import Dashboard from './pages/Dashboard'
+import Berita from './pages/Berita.jsx'
+import DetailBerita from './pages/DetailBerita.jsx'
+import Agenda from './pages/Agenda.jsx'
+import Kontak from './pages/Kontak.jsx'
+import Login from './pages/Login.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Frontend A */}
-        <Route
-          path="/"
-          element={
-            <MainLayout>
-              <Home />
-            </MainLayout>
-          }
-        />
+        <Route path="/" element={<MainLayout><Home /></MainLayout>} />
 
-        <Route
-          path="/profil"
-          element={
-            <MainLayout>
-              <Profil />
-            </MainLayout>
-          }
-        />
+        <Route path="/profil" element={<MainLayout><Profil /></MainLayout>} />
 
-        <Route
-          path="/layanan"
-          element={
-            <MainLayout>
-              <Layanan />
-            </MainLayout>
-          }
-        />
+        <Route path="/layanan" element={<MainLayout><Layanan /></MainLayout>} />
 
-        {/* Frontend B */}
-        <Route
-          path="/berita"
-          element={
-            <MainLayout>
-              <Berita />
-            </MainLayout>
-          }
-        />
+        <Route path="/berita" element={<MainLayout><Berita /></MainLayout>} />
 
-        <Route
-          path="/berita/:slug"
-          element={
-            <MainLayout>
-              <DetailBerita />
-            </MainLayout>
-          }
-        />
+        <Route path="/berita/:slug" element={<MainLayout><DetailBerita /></MainLayout>} />
 
-        <Route
-          path="/agenda"
-          element={
-            <MainLayout>
-              <Agenda />
-            </MainLayout>
-          }
-        />
+        <Route path="/agenda" element={<MainLayout><Agenda /></MainLayout>} />
 
-        <Route
-          path="/kontak"
-          element={
-            <MainLayout>
-              <Kontak />
-            </MainLayout>
-          }
-        />
+        <Route path="/kontak" element={<MainLayout><Kontak /></MainLayout>} />
 
-        {/* Login Admin */}
-        <Route
-          path="/masuk"
-          element={
-            <MainLayout>
-              <Login />
-            </MainLayout>
-          }
-        />
+        <Route path="/masuk" element={<MainLayout><Login /></MainLayout>} />
 
-        {/* Dashboard Admin */}
-        <Route
-          path="/kelola"
-          element={<Dashboard />}
-        />
+        <Route path="/kelola" element={<Dashboard />} />
       </Routes>
     </BrowserRouter>
   )

@@ -1,0 +1,52 @@
+
+.detail-layanan-page {
+  min-height: 70vh;
+  padding-bottom: 60px;
+}
+
+.detail-layanan-hero {
+  padding: 70px 0;
+  background: #f4f4f4;
+}
+
+.detail-layanan-hero span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.detail-layanan-hero h1 {
+  margin: 15px 0;
+  font-size: 36px;
+}
+
+.detail-layanan-hero p {
+  max-width: 700px;
+  line-height: 1.7;
+}
+
+.detail-layanan-content {
+  padding-top: 40px;
+}
+
+.detail-back {
+  display: inline-block;
+  margin-bottom: 30px;
+}
+
+.detail-layanan-content h2 {
+  margin-top: 30px;
+}
+
+.detail-person-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.detail-person-list article {
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}

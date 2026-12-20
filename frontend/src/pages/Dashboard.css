@@ -150,6 +150,7 @@
   margin-bottom: 20px;
 }
 
+/* Pesan masuk */
 .dashboard-daftar-pesan {
   display: flex;
   flex-direction: column;
@@ -223,27 +224,6 @@
   background: var(--dark-maroon);
 }
 
-@media (max-width: 700px) {
-  .dashboard-ringkasan {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-header {
-    align-items: flex-start;
-  }
-
-  .dashboard-header h1 {
-    font-size: 23px;
-  }
-
-  .dashboard-tabel {
-    padding: 18px;
-  }
-
-  .dashboard-pesan-header {
-    flex-direction: column;
-  }
-
 /* Judul dan tombol tambah berita */
 .dashboard-judul-berita {
   display: flex;
@@ -276,6 +256,10 @@
 
 /* Form berita */
 .dashboard-form-berita {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
   padding: 25px;
   margin-bottom: 25px;
   border: 1px solid var(--border-color);
@@ -302,7 +286,7 @@
   display: block;
   width: 100%;
   padding: 12px;
-  margin-bottom: 18px;
+  margin: 0 0 18px;
   border: 1px solid var(--border-color);
   border-radius: 5px;
   box-sizing: border-box;
@@ -394,7 +378,28 @@
   margin-bottom: 20px;
 }
 
+/* Tampilan tablet dan HP */
 @media (max-width: 700px) {
+  .dashboard-ringkasan {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+  }
+
+  .dashboard-header h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-tabel {
+    padding: 18px;
+  }
+
+  .dashboard-pesan-header {
+    flex-direction: column;
+  }
+
   .dashboard-form-berita {
     padding: 18px;
   }
@@ -402,7 +407,4 @@
   .dashboard-judul-berita {
     align-items: flex-start;
   }
-}
-
-
 }
