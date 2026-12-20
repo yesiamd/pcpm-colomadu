@@ -1,17 +1,14 @@
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
 import MainLayout from './layouts/MainLayout'
 import Home from './pages/Home'
 import Berita from './pages/Berita'
-
-function HalamanSementara({ judul }) {
-  return (
-    <div className="container">
-      <h1>{judul}</h1>
-      <p>Halaman website PCPM Colomadu.</p>
-    </div>
-  )
-}
+import DetailBerita from './pages/DetailBerita'
+import Agenda from './pages/Agenda'
+import Kontak from './pages/Kontak'
+import Login from './pages/Login'
+import Dashboard from './pages/Dashboard'
 
 function App() {
   return (
@@ -26,10 +23,6 @@ function App() {
           }
         />
 
-        <Route path="/profil" element={<MainLayout><HalamanSementara judul="Profil Organisasi" /></MainLayout>} />
-        <Route path="/layanan" element={<MainLayout><HalamanSementara judul="Layanan" /></MainLayout>} />
-        <Route path="/layanan/:slug" element={<MainLayout><HalamanSementara judul="Detail Layanan" /></MainLayout>} />
-
         <Route
           path="/berita"
           element={
@@ -39,20 +32,44 @@ function App() {
           }
         />
 
-        <Route path="/berita/:slug" element={<MainLayout><HalamanSementara judul="Detail Berita" /></MainLayout>} />
-        <Route path="/agenda" element={<MainLayout><HalamanSementara judul="Agenda" /></MainLayout>} />
-        <Route path="/kontak" element={<MainLayout><HalamanSementara judul="Kontak" /></MainLayout>} />
-
-        <Route path="/masuk" element={<HalamanSementara judul="Masuk Admin" />} />
-        <Route path="/kelola" element={<HalamanSementara judul="Dashboard Admin" />} />
-
         <Route
-          path="*"
+          path="/berita/:slug"
           element={
             <MainLayout>
-              <HalamanSementara judul="404 - Halaman Tidak Ditemukan" />
+              <DetailBerita />
             </MainLayout>
           }
+        />
+
+        <Route
+          path="/agenda"
+          element={
+            <MainLayout>
+              <Agenda />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="/kontak"
+          element={
+            <MainLayout>
+              <Kontak />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/masuk"
+          element={
+            <MainLayout>
+              <Login />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="/kelola"
+          element={<Dashboard />}
         />
       </Routes>
     </BrowserRouter>

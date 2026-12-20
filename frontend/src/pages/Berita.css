@@ -126,3 +126,25 @@
     flex-wrap: wrap;
   }
 }
+
+
+.berita-tanggal {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.berita-ringkasan {
+  line-height: 1.6;
+}
+
+.berita-image-placeholder {
+  width: 100%;
+  height: 190px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e7eee9;
+  color: #16834a;
+  font-weight: 600;
+}

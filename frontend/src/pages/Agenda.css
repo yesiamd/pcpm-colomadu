@@ -1,0 +1,100 @@
+
+.halaman-agenda {
+  min-height: 70vh;
+  background: #f5f7f5;
+  padding-bottom: 60px;
+}
+
+.agenda-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.agenda-header {
+  background: #16834a;
+  color: white;
+  padding: 55px 20px;
+}
+
+.agenda-header h1 {
+  margin: 0 0 10px;
+  font-size: 32px;
+}
+
+.agenda-header p {
+  margin: 0;
+}
+
+.agenda-content {
+  padding: 35px 20px;
+}
+
+.agenda-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.agenda-tabs button {
+  padding: 12px 20px;
+  border: 1px solid #16834a;
+  border-radius: 6px;
+  background: white;
+  color: #16834a;
+  cursor: pointer;
+}
+
+.agenda-tabs button.aktif {
+  background: #16834a;
+  color: white;
+}
+
+.agenda-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.agenda-card {
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.agenda-card h2 {
+  color: #26352b;
+  font-size: 21px;
+  margin-top: 0;
+}
+
+.agenda-card-content > p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.agenda-detail {
+  margin-top: 20px;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.agenda-detail p {
+  color: #555;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.agenda-info,
+.agenda-kosong {
+  text-align: center;
+  padding: 45px 20px;
+  color: #555;
+}
+
+@media (max-width: 700px) {
+  .agenda-list {
+    grid-template-columns: 1fr;
+  }
+}

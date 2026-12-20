@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { apiRequest } from '../services/api'
 import './Berita.css'
 
@@ -20,17 +21,19 @@ function Berita() {
       params.append('page', page)
 
       if (keyword.trim()) {
-        params.append('search', keyword)
+        params.append('search', keyword.trim())
       }
 
-      const data = await apiRequest(`/api/berita/?${params.toString()}`)
+      const data = await apiRequest(
+        `/api/berita/?${params.toString()}`
+      )
 
       setBerita(data.results || [])
       setTotal(data.count || 0)
       setHalaman(page)
     } catch (err) {
-      setError('Gagal mengambil data berita. Silakan coba kembali.')
       console.error(err)
+      setError('Gagal mengambil berita. Silakan coba kembali.')
     } finally {
       setLoading(false)
     }
@@ -51,12 +54,17 @@ function Berita() {
     <main className="halaman-berita">
       <section className="berita-header">
         <div className="berita-container">
-          <h1>Berita</h1>
-          <p>Informasi dan kabar terbaru PCPM Colomadu.</p>
+          <h1>Berita Terbaru</h1>
+          <p>
+            Informasi, kegiatan, dan kabar terbaru
+            PCPM Colomadu.
+          </p>
         </div>
       </section>
 
       <section className="berita-container berita-content">
+
+        {/* Pencarian Berita */}
         <form className="berita-search" onSubmit={cariBerita}>
           <input
             type="text"
@@ -64,47 +72,96 @@ function Berita() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <button type="submit">Cari</button>
+
+          <button type="submit">
+            Cari
+          </button>
         </form>
 
-        {loading ? (
-          <p className="berita-info">Memuat berita...</p>
-        ) : error ? (
-          <p className="berita-info">{error}</p>
-        ) : berita.length === 0 ? (
-          <div className="berita-kosong">
-            <h3>Berita belum tersedia</h3>
-            <p>Belum ada berita yang dapat ditampilkan.</p>
+        {/* Loading */}
+        {loading && (
+          <p className="berita-info">
+            Memuat berita...
+          </p>
+        )}
+
+        {/* Error */}
+        {!loading && error && (
+          <div className="berita-info">
+            <p>{error}</p>
+            <button onClick={() => ambilBerita(halaman, search)}>
+              Coba Lagi
+            </button>
           </div>
-        ) : (
+        )}
+
+        {/* Berita Kosong */}
+        {!loading && !error && berita.length === 0 && (
+          <div className="berita-kosong">
+            <h3>Belum ada berita yang tersedia.</h3>
+            <p>
+              Silakan kunjungi kembali halaman ini
+              untuk mendapatkan informasi terbaru.
+            </p>
+          </div>
+        )}
+
+        {/* Daftar Berita */}
+        {!loading && !error && berita.length > 0 && (
           <>
             <div className="berita-grid">
               {berita.map((item) => (
-                <article className="berita-card" key={item.id || item.slug}>
-                  {item.gambar && (
+                <article
+                  className="berita-card"
+                  key={item.id || item.slug}
+                >
+                  {item.gambar ? (
                     <img
                       src={item.gambar}
                       alt={item.judul}
                       className="berita-image"
                     />
+                  ) : (
+                    <div className="berita-image-placeholder">
+                      Berita PCPM Colomadu
+                    </div>
                   )}
 
                   <div className="berita-card-content">
+                    {item.tanggal_publikasi && (
+                      <p className="berita-tanggal">
+                        {new Date(
+                          item.tanggal_publikasi
+                        ).toLocaleDateString('id-ID', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                        })}
+                      </p>
+                    )}
+
                     <h2>{item.judul}</h2>
-                    <p>{item.ringkasan}</p>
-                    <a href={`/berita/${item.slug}`}>
+
+                    <p className="berita-ringkasan">
+                      {item.ringkasan}
+                    </p>
+
+                    <Link to={`/berita/${item.slug}`}>
                       Baca Selengkapnya →
-                    </a>
+                    </Link>
                   </div>
                 </article>
               ))}
             </div>
 
+            {/* Pagination */}
             {totalHalaman > 1 && (
               <div className="berita-pagination">
                 <button
                   disabled={halaman === 1}
-                  onClick={() => ambilBerita(halaman - 1, search)}
+                  onClick={() =>
+                    ambilBerita(halaman - 1, search)
+                  }
                 >
                   Sebelumnya
                 </button>
@@ -115,7 +172,9 @@ function Berita() {
 
                 <button
                   disabled={halaman === totalHalaman}
-                  onClick={() => ambilBerita(halaman + 1, search)}
+                  onClick={() =>
+                    ambilBerita(halaman + 1, search)
+                  }
                 >
                   Berikutnya
                 </button>
@@ -123,6 +182,7 @@ function Berita() {
             )}
           </>
         )}
+
       </section>
     </main>
   )
