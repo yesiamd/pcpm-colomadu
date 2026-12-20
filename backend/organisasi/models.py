@@ -354,9 +354,16 @@ class Berita(models.Model):
         return self.judul
 
 
+
 class Agenda(models.Model):
     nama_kegiatan = models.CharField(max_length=200)
     deskripsi = models.TextField(blank=True)
+
+    gambar = models.ImageField(
+        upload_to="agenda/",
+        blank=True,
+        null=True
+    )
 
     waktu_mulai = models.DateTimeField(
         null=True,
