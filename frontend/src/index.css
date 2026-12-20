@@ -1,20 +1,38 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   1. GLOBAL STYLE
+======================================== */
+
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #263238;
-  background: #ffffff;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  --primary-red: #D23342;
+  --dark-maroon: #25090B;
+  --gold: #FFC91C;
+  --dark-card: #212528;
+  --white: #FFFFFF;
+  --light-bg: #F5F5F5;
+  --text-dark: #252525;
+  --text-muted: #64748b;
+  --border-color: #e5e7eb;
 }
 
 * {
   box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  color: var(--text-dark);
+  background: var(--white);
+  font-weight: 400;
 }
 
 a {
@@ -24,8 +42,13 @@ a {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
+}
+
+img {
+  max-width: 100%;
 }
 
 .container {
@@ -33,114 +56,410 @@ textarea {
   margin: 0 auto;
 }
 
-main {
+.site-wrapper {
+  min-height: 100vh;
+}
+
+.main-content {
   min-height: 65vh;
-  padding: 48px 0;
 }
 
-header {
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+main {
+  padding: 0;
 }
 
-header .container {
-  min-height: 76px;
+/* ========================================
+   2. HEADER DAN NAVIGASI
+======================================== */
+
+.top-bar {
+  background: var(--dark-maroon);
+  color: var(--white);
+  font-size: 12px;
+  padding: 9px 0;
+}
+
+.top-bar-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.site-header {
+  position: relative;
+  z-index: 10;
+  background: var(--dark-maroon);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.header-content {
+  min-height: 88px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 25px;
 }
 
-.brand a {
-  color: #176b3a;
-  font-size: 22px;
-  font-weight: 700;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
-nav {
+.brand-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-symbol {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary-red);
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.brand-text strong {
+  color: var(--white);
+  font-size: 14px;
+}
+
+.brand-text span {
+  color: var(--white);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.main-nav {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 23px;
 }
 
-nav a {
-  color: #374151;
+.nav-link {
+  color: var(--white);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s;
 }
 
-nav a:hover {
-  color: #176b3a;
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold);
 }
 
-footer {
-  background: #174d32;
-  color: #ffffff;
-  padding: 32px 0;
-  margin-top: 40px;
+.nav-link.active {
+  border-bottom-color: var(--gold);
 }
 
-footer h3 {
+/* ========================================
+   3. FOOTER
+======================================== */
+
+.site-footer {
+  background: var(--dark-maroon);
+  color: var(--white);
+  margin-top: 50px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  padding-top: 45px;
+  padding-bottom: 35px;
+}
+
+.footer-content h3,
+.footer-content h4 {
   margin-top: 0;
+  margin-bottom: 15px;
 }
 
-footer p {
-  color: #e5e7eb;
-  line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-  header .container {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 18px 0;
-  }
-
-  nav {
-    gap: 14px;
-  }
-
-  main {
-    padding: 32px 0;
-  }
-}
-
-/* HERO BERANDA */
-.hero-section {
-  background: #174d32;
-  color: #ffffff;
-  padding: 70px 55px;
-  border-radius: 12px;
-  margin-bottom: 55px;
-}
-
-.hero-section > p:first-child {
-  color: #c5e8d1;
+.footer-content p {
+  color: #dce9df;
   font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.hero-section h1 {
-  max-width: 650px;
-  font-size: clamp(30px, 5vw, 46px);
-  line-height: 1.2;
-  margin: 18px 0;
-}
-
-.hero-section p:last-child {
-  max-width: 600px;
   line-height: 1.8;
 }
 
-/* BAGIAN BERANDA */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 15px 0;
+}
+
+.footer-bottom p {
+  color: #dce9df;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ========================================
+   4. HOME PAGE
+======================================== */
+
+.home-page {
+  color: var(--text-dark);
+}
+
+/* HERO */
+
+.hero-section {
+  margin: 0;
+  padding: 75px 0;
+  border-radius: 0;
+  background: linear-gradient(
+    120deg,
+    var(--primary-red),
+    var(--dark-maroon) 60%,
+    #5B3300
+  );
+  color: var(--white);
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.hero-content h1 {
+  color: var(--white);
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.15;
+  margin: 35px 0 20px;
+}
+
+.hero-content h1 span {
+  display: block;
+  color: var(--gold);
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark-maroon);
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.hero-description {
+  color: var(--white);
+  max-width: 530px;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn-primary,
+.btn-outline {
+  display: inline-block;
+  padding: 15px 25px;
+  border-radius: 35px;
+  font-weight: 700;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--dark-maroon);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 2px solid var(--white);
+  color: var(--white);
+}
+
+/* STATISTIK */
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: var(--dark-card);
+  border: 1px solid rgba(255, 201, 28, 0.4);
+  border-radius: 18px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 12px;
+  color: var(--gold);
+}
+
+.stat-icon svg {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stat-card h2 {
+  color: var(--gold);
+  font-size: 38px;
+  margin: 15px 0 5px;
+}
+
+.stat-card p {
+  color: var(--white);
+  font-weight: 700;
+  margin: 0;
+}
+
+/* JUDUL SECTION */
+
+.section-heading {
+  margin-bottom: 30px;
+}
+
+.section-heading > span {
+  color: var(--primary-red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  color: var(--dark-maroon);
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.section-heading p {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* PROFIL SINGKAT */
+
+.intro-section {
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.intro-section > p {
+  max-width: 850px;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--primary-red);
+  font-weight: 700;
+}
+
+/* BIDANG ORGANISASI */
+
+.bidang-section,
+.agenda-section {
+  background: var(--light-bg);
+  padding: 65px 0;
+}
+
+.bidang-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.bidang-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 25px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bidang-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.bidang-number {
+  color: var(--primary-red);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.bidang-card h3 {
+  color: var(--dark-maroon);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.bidang-card p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.bidang-card strong {
+  color: var(--primary-red);
+}
+
+/* BERITA */
+
 .home-section {
   margin-bottom: 55px;
 }
 
+.home-section:not(.bidang-section) {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
 .home-section h2 {
-  color: #174d32;
+  color: var(--dark-maroon);
   font-size: 27px;
   margin-bottom: 25px;
 }
@@ -153,9 +472,9 @@ footer p {
 
 .news-card {
   overflow: hidden;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border-color);
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--white);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -175,37 +494,584 @@ footer p {
   padding: 20px;
 }
 
-.news-content h3 {
-  color: #174d32;
+.news-content h3,
+.news-card h3 {
+  color: var(--dark-maroon);
   font-size: 18px;
   margin-top: 0;
 }
 
 .news-content p {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 14px;
   line-height: 1.7;
 }
 
-/* KARTU AGENDA */
+/* AGENDA */
+
 .agenda-card {
   padding: 20px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   margin-bottom: 15px;
+  background: var(--white);
+}
+
+/* ========================================
+   5. HALAMAN PROFIL
+======================================== */
+
+.profil-hero {
+  background: linear-gradient(
+    120deg,
+    var(--primary-red),
+    var(--dark-maroon)
+  );
+  color: var(--white);
+  padding: 65px 0;
+}
+
+.profil-hero span,
+.visi-box > span {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.profil-hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 15px 0;
+}
+
+.profil-hero p {
+  line-height: 1.8;
+}
+
+.profil-back {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.profil-section {
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.profil-description {
+  max-width: 900px;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+/* SEJARAH */
+
+.sejarah-section {
+  background: var(--light-bg);
+}
+
+.timeline {
+  display: grid;
+  gap: 22px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+.timeline-year {
+  background: var(--primary-red);
+  color: var(--white);
+  padding: 14px;
+  text-align: center;
+  font-size: 21px;
+  font-weight: 800;
+  border-radius: 8px;
+}
+
+.timeline-content {
+  border-left: 3px solid var(--primary-red);
+  padding: 5px 0 15px 22px;
+}
+
+.timeline-content h3 {
+  color: var(--dark-maroon);
+  margin-top: 0;
+}
+
+.timeline-content p {
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* VISI */
+
+.visi-box {
+  background: linear-gradient(
+    120deg,
+    var(--dark-maroon),
+    #741B25
+  );
+  color: var(--white);
+  padding: 45px;
+  border-radius: 14px;
+  margin-bottom: 55px;
+}
+
+.visi-box h2 {
+  font-size: 30px;
+  line-height: 1.5;
+  margin: 18px 0;
+}
+
+.visi-box p {
+  color: #f1e6e6;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   MISI DAN TUJUAN ORGANISASI
+======================================== */
+
+.misi-content,
+.tujuan-content {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: 45px;
+}
+
+.misi-content {
+  margin-top: 0;
+}
+
+.tujuan-content {
+  margin-top: 65px;
+}
+
+/* KOLOM JUDUL */
+
+.misi-content .section-heading,
+.tujuan-content .section-heading {
+  margin: 0;
+  position: relative;
+  padding-left: 18px;
+  border-left: 4px solid var(--primary-red);
+}
+
+.misi-content .section-heading h2,
+.tujuan-content .section-heading h2 {
+  font-size: 27px;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+
+.misi-content .section-heading p,
+.tujuan-content .section-heading p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+/* DAFTAR MISI DAN TUJUAN */
+
+.misi-list,
+.tujuan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* KARTU */
+
+.misi-item,
+.tujuan-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 62px;
+  padding: 14px 18px;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.misi-item:hover,
+.tujuan-item:hover {
+  border-color: var(--primary-red);
+  transform: translateX(4px);
+  box-shadow: 0 5px 15px rgba(37, 9, 11, 0.06);
+}
+
+/* NOMOR */
+
+.misi-item span,
+.tujuan-item span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary-red);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* TEKS */
+
+.misi-item p,
+.tujuan-item p {
+  margin: 0;
+  color: #444444;
+  font-size: 14px;
+  line-height: 1.8;
 }
 
 /* RESPONSIVE */
+
 @media (max-width: 768px) {
-  .hero-section {
-    padding: 40px 25px;
+  .misi-content,
+  .tujuan-content {
+    grid-template-columns: 1fr;
+    gap: 22px;
   }
 
-  .news-grid {
+  .tujuan-content {
+    margin-top: 45px;
+  }
+
+  .misi-content .section-heading h2,
+  .tujuan-content .section-heading h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .misi-item,
+  .tujuan-item {
+    gap: 11px;
+    padding: 12px;
+  }
+
+  .misi-item span,
+  .tujuan-item span {
+    width: 30px;
+    height: 30px;
+  }
+
+  .misi-item p,
+  .tujuan-item p {
+    font-size: 13px;
+  }
+}
+
+
+/* NILAI ORGANISASI */
+
+.nilai-section {
+  background: var(--light-bg);
+  padding: 65px 0;
+}
+
+.nilai-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.nilai-card {
+  background: var(--dark-card);
+  color: var(--white);
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.nilai-card span {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.nilai-card h3 {
+  color: var(--white);
+  font-size: 21px;
+}
+
+/* PENGURUS */
+
+.pengurus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.pengurus-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.pengurus-avatar {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--primary-red);
+  color: var(--white);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.pengurus-card span {
+  color: var(--primary-red);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pengurus-card h3 {
+  color: var(--dark-maroon);
+  font-size: 18px;
+}
+
+/* ========================================
+   6. HALAMAN LAYANAN
+======================================== */
+
+.layanan-hero {
+  background: linear-gradient(
+    120deg,
+    var(--primary-red),
+    var(--dark-maroon)
+  );
+  color: var(--white);
+  padding: 65px 0;
+}
+
+.layanan-hero span {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.layanan-hero h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 15px 0;
+}
+
+.layanan-hero p {
+  max-width: 650px;
+  line-height: 1.8;
+}
+
+.layanan-content {
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.layanan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.layanan-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 28px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.layanan-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.layanan-number {
+  display: inline-block;
+  color: var(--primary-red);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.layanan-card h3 {
+  color: var(--dark-maroon);
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.layanan-card p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.layanan-card a {
+  display: inline-block;
+  color: var(--primary-red);
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+/* ========================================
+   7. RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .top-bar-content {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .header-content {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .main-nav {
+    width: 100%;
+    gap: 12px 20px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .hero-section {
+    padding: 45px 0;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-height: 150px;
+  }
+
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .news-grid,
+  .bidang-grid,
+  .layanan-grid {
     grid-template-columns: 1fr;
   }
 
   .news-card img {
     height: 220px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 75px 1fr;
+    gap: 12px;
+  }
+
+  .timeline-year {
+    font-size: 17px;
+  }
+
+  .nilai-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pengurus-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .visi-box {
+    padding: 28px;
+  }
+
+  .visi-box h2 {
+    font-size: 23px;
+  }
+
+  .misi-item,
+  .tujuan-item {
+    gap: 11px;
+    padding: 12px;
+  }
+
+  .misi-item span,
+  .tujuan-item span {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .misi-item p,
+  .tujuan-item p {
+    font-size: 13px;
+  }
+
+  .tujuan-content {
+    margin-top: 35px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 92%;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-card {
+    padding: 14px;
+    min-height: 130px;
+  }
+
+  .stat-card h2 {
+    font-size: 28px;
+  }
+
+  .section-heading h2 {
+    font-size: 24px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .timeline-year {
+    width: 85px;
   }
 }
