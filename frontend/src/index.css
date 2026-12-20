@@ -833,10 +833,15 @@ main {
   place-items: center;
   margin: 0 auto 18px;
   border-radius: 50%;
-  background: var(--primary-red);
-  color: var(--white);
-  font-size: 30px;
-  font-weight: 800;
+  background: #e9edef;
+  color: #8696a0;
+  overflow: hidden;
+}
+
+.pengurus-avatar svg {
+  width: 48px;
+  height: 48px;
+  display: block;
 }
 
 .pengurus-card span {
