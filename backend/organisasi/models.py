@@ -2,7 +2,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 from django.utils.text import slugify
-
+from .storage import SupabaseStorage
 
 def buat_slug_unik(instance, sumber, field_slug="slug"):
     """
@@ -307,9 +307,10 @@ class Berita(models.Model):
     isi = models.TextField()
 
     gambar = models.ImageField(
-        upload_to="berita/",
-        blank=True,
-        null=True
+    storage=SupabaseStorage(),
+    upload_to="berita/",
+    blank=True,
+    null=True
     )
 
     sumber_url = models.URLField(blank=True)
