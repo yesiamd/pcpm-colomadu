@@ -1,52 +1,178 @@
 
+/* ================================
+   DETAIL BIDANG PCPM COLOMADU
+================================ */
+
 .detail-layanan-page {
   min-height: 70vh;
-  padding-bottom: 60px;
+  padding-bottom: 70px;
+  background: #ffffff;
+  color: #292323;
 }
 
+/* HERO SECTION */
 .detail-layanan-hero {
-  padding: 70px 0;
-  background: #f4f4f4;
+  padding: 85px 0;
+  background: #f5f3f1;
+  border-bottom: 4px solid #e5bd32;
 }
 
 .detail-layanan-hero span {
+  display: inline-block;
+  color: #a52f3d;
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .detail-layanan-hero h1 {
-  margin: 15px 0;
-  font-size: 36px;
+  max-width: 850px;
+  margin: 20px 0;
+  color: #2b090c;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .detail-layanan-hero p {
-  max-width: 700px;
+  max-width: 750px;
+  margin: 0;
+  color: #686060;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* CONTENT SECTION */
+.detail-layanan-content {
+  padding-top: 50px;
+}
+
+/* TOMBOL KEMBALI */
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 35px;
+  color: #a52f3d;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.detail-back:hover {
+  color: #e0b52b;
+}
+
+/* JUDUL BAGIAN */
+.detail-layanan-content h2 {
+  position: relative;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  padding-left: 15px;
+  color: #2b090c;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.detail-layanan-content h2::before {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 5px;
+  height: 28px;
+  background: #d4a91e;
+  border-radius: 5px;
+  content: '';
+}
+
+/* TEKS INFORMASI */
+.detail-layanan-content > p {
+  color: #686060;
+  font-size: 16px;
   line-height: 1.7;
 }
 
-.detail-layanan-content {
-  padding-top: 40px;
-}
-
-.detail-back {
-  display: inline-block;
-  margin-bottom: 30px;
-}
-
-.detail-layanan-content h2 {
-  margin-top: 30px;
-}
-
+/* KARTU PENGURUS DAN ANGGOTA */
 .detail-person-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  gap: 22px;
   margin-top: 20px;
 }
 
 .detail-person-list article {
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e9e3e1;
+  border-left: 4px solid #a52f3d;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(43, 9, 12, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.detail-person-list article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(43, 9, 12, 0.12);
+}
+
+.detail-person-list article h3 {
+  margin: 0 0 10px;
+  color: #2b090c;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.detail-person-list article p {
+  margin: 0;
+  color: #a52f3d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 768px) {
+  .detail-layanan-hero {
+    padding: 60px 0;
+  }
+
+  .detail-layanan-hero h1 {
+    font-size: 34px;
+  }
+
+  .detail-layanan-hero p {
+    font-size: 15px;
+  }
+
+  .detail-layanan-content {
+    padding-top: 35px;
+  }
+
+  .detail-layanan-content h2 {
+    font-size: 22px;
+  }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 480px) {
+  .detail-layanan-hero {
+    padding: 45px 0;
+  }
+
+  .detail-layanan-hero h1 {
+    font-size: 29px;
+  }
+
+  .detail-layanan-hero span {
+    font-size: 11px;
+  }
+
+  .detail-person-list {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .detail-person-list article {
+    padding: 20px;
+  }
 }

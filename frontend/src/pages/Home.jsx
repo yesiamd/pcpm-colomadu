@@ -66,7 +66,7 @@ function Home() {
                 Tentang Kami
               </Link>
 
-              <Link to="/layanan" className="btn-outline">
+              <Link to="/bidang" className="btn-outline">
                 Bidang Organisasi
               </Link>
             </div>

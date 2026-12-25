@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { apiRequest } from '../services/api'
 
-function Layanan() {
+function Bidang() {
   const [daftarBidang, setDaftarBidang] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -11,6 +11,9 @@ function Layanan() {
   useEffect(() => {
     async function ambilBidang() {
       try {
+        setLoading(true)
+        setError('')
+
         const data = await apiRequest('/api/bidang/')
 
         setDaftarBidang(
@@ -31,7 +34,9 @@ function Layanan() {
       <section className="layanan-hero">
         <div className="container">
           <span>ORGANISASI PCPM COLOMADU</span>
+
           <h1>Bidang Organisasi</h1>
+
           <p>
             Mengenal enam bidang dalam struktur kepengurusan
             Pimpinan Cabang Pemuda Muhammadiyah Colomadu.
@@ -42,7 +47,9 @@ function Layanan() {
       <section className="container layanan-content">
         <div className="section-heading">
           <span>STRUKTUR ORGANISASI</span>
+
           <h2>Bidang Kepengurusan</h2>
+
           <p>
             Setiap bidang memiliki ruang lingkup tugas
             dalam mendukung jalannya organisasi.
@@ -50,13 +57,14 @@ function Layanan() {
         </div>
 
         {loading && <p>Memuat bidang...</p>}
+
         {error && <p>{error}</p>}
 
         {!loading && !error && (
           <div className="layanan-grid">
             {daftarBidang.map((item, index) => {
-              const slug = item.nama
-                .toLowerCase()
+              const slug = item.slug || item.nama
+                ?.toLowerCase()
                 .replace(/[^a-z0-9]+/g, '-')
                 .replace(/^-|-$/g, '')
 
@@ -67,9 +75,10 @@ function Layanan() {
                   </span>
 
                   <h3>{item.nama}</h3>
+
                   <p>{item.deskripsi}</p>
 
-                  <Link to={`/layanan/${slug}`}>
+                  <Link to={`/bidang/${slug}`}>
                     Lihat detail →
                   </Link>
                 </article>
@@ -82,4 +91,4 @@ function Layanan() {
   )
 }
 
-export default Layanan
+export default Bidang

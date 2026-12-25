@@ -5,7 +5,7 @@ function MainLayout({ children }) {
   const menu = [
     { label: 'Beranda', path: '/' },
     { label: 'Profil', path: '/profil' },
-    { label: 'Layanan', path: '/layanan' },
+    { label: 'Bidang', path: '/bidang' },
     { label: 'Berita', path: '/berita' },
     { label: 'Agenda', path: '/agenda' },
     { label: 'Kontak', path: '/kontak' },
@@ -23,11 +23,12 @@ function MainLayout({ children }) {
       <header className="site-header">
         <div className="container header-content">
           <Link to="/" className="brand">
-           <img
-        src="/logo_pemuda_muhammadiyah.png"
-        alt="Logo Pemuda Muhammadiyah"
-        className="brand-logo"
-      />    
+            <img
+              src="/logo_pemuda_muhammadiyah.png"
+              alt="Logo Pemuda Muhammadiyah"
+              className="brand-logo"
+            />
+
             <div className="brand-text">
               <strong>PEMUDA MUHAMMADIYAH</strong>
               <span>PCPM COLOMADU</span>

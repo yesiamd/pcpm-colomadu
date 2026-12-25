@@ -5,7 +5,8 @@ import MainLayout from './layouts/MainLayout.jsx'
 
 import Home from './pages/Home.jsx'
 import Profil from './pages/Profil.jsx'
-import Layanan from './pages/Layanan.jsx'
+import Bidang from './pages/Bidang.jsx'
+import DetailBidang from './pages/DetailBidang.jsx'
 
 import Berita from './pages/Berita.jsx'
 import DetailBerita from './pages/DetailBerita.jsx'
@@ -18,23 +19,55 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<MainLayout><Home /></MainLayout>} />
+        <Route
+          path="/"
+          element={<MainLayout><Home /></MainLayout>}
+        />
 
-        <Route path="/profil" element={<MainLayout><Profil /></MainLayout>} />
+        <Route
+          path="/profil"
+          element={<MainLayout><Profil /></MainLayout>}
+        />
 
-        <Route path="/layanan" element={<MainLayout><Layanan /></MainLayout>} />
+        <Route
+          path="/bidang"
+          element={<MainLayout><Bidang /></MainLayout>}
+        />
 
-        <Route path="/berita" element={<MainLayout><Berita /></MainLayout>} />
+        <Route
+          path="/bidang/:slug"
+          element={<MainLayout><DetailBidang /></MainLayout>}
+        />
 
-        <Route path="/berita/:slug" element={<MainLayout><DetailBerita /></MainLayout>} />
+        <Route
+          path="/berita"
+          element={<MainLayout><Berita /></MainLayout>}
+        />
 
-        <Route path="/agenda" element={<MainLayout><Agenda /></MainLayout>} />
+        <Route
+          path="/berita/:slug"
+          element={<MainLayout><DetailBerita /></MainLayout>}
+        />
 
-        <Route path="/kontak" element={<MainLayout><Kontak /></MainLayout>} />
+        <Route
+          path="/agenda"
+          element={<MainLayout><Agenda /></MainLayout>}
+        />
 
-        <Route path="/masuk" element={<MainLayout><Login /></MainLayout>} />
+        <Route
+          path="/kontak"
+          element={<MainLayout><Kontak /></MainLayout>}
+        />
 
-        <Route path="/kelola" element={<Dashboard />} />
+        <Route
+          path="/masuk"
+          element={<MainLayout><Login /></MainLayout>}
+        />
+
+        <Route
+          path="/kelola"
+          element={<Dashboard />}
+        />
       </Routes>
     </BrowserRouter>
   )
