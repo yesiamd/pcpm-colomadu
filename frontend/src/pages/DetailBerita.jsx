@@ -31,14 +31,18 @@ function DetailBerita() {
   }, [slug])
 
   if (loading) {
-    return <div className="detail-berita-info">Memuat berita...</div>
+    return (
+      <div className="detail-berita-info">
+        Memuat berita...
+      </div>
+    )
   }
 
   if (error || !berita) {
     return (
       <div className="detail-berita-info">
         <h2>{error || 'Berita tidak ditemukan.'}</h2>
-        <Link to="/berita">← Kembali ke daftar berita</Link>
+        <Link to="/berita">Kembali ke Berita</Link>
       </div>
     )
   }
@@ -46,26 +50,14 @@ function DetailBerita() {
   return (
     <main className="detail-berita">
       <div className="detail-berita-container">
-        <Link to="/berita" className="detail-berita-kembali">
+        <Link
+          to="/berita"
+          className="detail-berita-kembali"
+        >
           ← Kembali ke Berita
         </Link>
 
         <article className="detail-berita-artikel">
-          <h1>{berita.judul}</h1>
-
-          {berita.tanggal_publikasi && (
-            <p className="detail-berita-tanggal">
-              {new Date(berita.tanggal_publikasi).toLocaleDateString(
-                'id-ID',
-                {
-                  day: 'numeric',
-                  month: 'long',
-                  year: 'numeric',
-                }
-              )}
-            </p>
-          )}
-
           {berita.gambar && (
             <img
               src={berita.gambar}
@@ -74,22 +66,29 @@ function DetailBerita() {
             />
           )}
 
+          <h1>{berita.judul}</h1>
+
+          {berita.tanggal_publikasi && (
+            <p className="detail-berita-tanggal">
+              {new Date(
+                berita.tanggal_publikasi
+              ).toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              })}
+            </p>
+          )}
+
+          {berita.ringkasan && (
+            <p className="detail-berita-ringkasan">
+              {berita.ringkasan}
+            </p>
+          )}
+
           <div className="detail-berita-isi">
             {berita.isi}
           </div>
-
-          {berita.sumber_url && (
-            <p className="detail-berita-sumber">
-              Sumber:{' '}
-              <a
-                href={berita.sumber_url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Baca sumber berita
-              </a>
-            </p>
-          )}
         </article>
       </div>
     </main>

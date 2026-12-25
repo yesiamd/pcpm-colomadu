@@ -63,8 +63,6 @@ function Berita() {
       </section>
 
       <section className="berita-container berita-content">
-
-        {/* Pencarian Berita */}
         <form className="berita-search" onSubmit={cariBerita}>
           <input
             type="text"
@@ -73,19 +71,13 @@ function Berita() {
             onChange={(e) => setSearch(e.target.value)}
           />
 
-          <button type="submit">
-            Cari
-          </button>
+          <button type="submit">Cari</button>
         </form>
 
-        {/* Loading */}
         {loading && (
-          <p className="berita-info">
-            Memuat berita...
-          </p>
+          <p className="berita-info">Memuat berita...</p>
         )}
 
-        {/* Error */}
         {!loading && error && (
           <div className="berita-info">
             <p>{error}</p>
@@ -95,7 +87,6 @@ function Berita() {
           </div>
         )}
 
-        {/* Berita Kosong */}
         {!loading && !error && berita.length === 0 && (
           <div className="berita-kosong">
             <h3>Belum ada berita yang tersedia.</h3>
@@ -106,7 +97,6 @@ function Berita() {
           </div>
         )}
 
-        {/* Daftar Berita */}
         {!loading && !error && berita.length > 0 && (
           <>
             <div className="berita-grid">
@@ -154,14 +144,11 @@ function Berita() {
               ))}
             </div>
 
-            {/* Pagination */}
             {totalHalaman > 1 && (
               <div className="berita-pagination">
                 <button
                   disabled={halaman === 1}
-                  onClick={() =>
-                    ambilBerita(halaman - 1, search)
-                  }
+                  onClick={() => ambilBerita(halaman - 1, search)}
                 >
                   Sebelumnya
                 </button>
@@ -172,9 +159,7 @@ function Berita() {
 
                 <button
                   disabled={halaman === totalHalaman}
-                  onClick={() =>
-                    ambilBerita(halaman + 1, search)
-                  }
+                  onClick={() => ambilBerita(halaman + 1, search)}
                 >
                   Berikutnya
                 </button>
@@ -182,7 +167,6 @@ function Berita() {
             )}
           </>
         )}
-
       </section>
     </main>
   )
