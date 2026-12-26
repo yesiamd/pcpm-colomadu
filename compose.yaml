@@ -1,0 +1,61 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: pcpm_database
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pcpm_db
+      POSTGRES_USER: pcpm_user
+      POSTGRES_PASSWORD: pcpm_local_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pcpm_user -d pcpm_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pcpm_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      DB_SSL_REQUIRE: "True"
+      DEBUG: "False"
+      ALLOWED_HOSTS: localhost,127.0.0.1,api
+      CORS_ALLOWED_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      SECURE_SSL_REDIRECT: "False"
+      SESSION_COOKIE_SECURE: "False"
+      CSRF_COOKIE_SECURE: "False"
+      PORT: "8000"
+    volumes:
+      - media_data:/app/media
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+    container_name: pcpm_frontend
+    restart: unless-stopped
+    volumes:
+      - media_data:/usr/share/nginx/html/media:ro
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+  media_data:

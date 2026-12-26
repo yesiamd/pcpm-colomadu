@@ -67,13 +67,18 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 
+
 # Database
+DATABASE_URL = os.getenv("DATABASE_URL")
+
 DATABASES = {
-    'default': dj_database_url.config(
+    "default": dj_database_url.config(
+        default=DATABASE_URL,
         conn_max_age=600,
-        ssl_require=True,
+        ssl_require=os.getenv("DB_SSL_REQUIRE", "False").lower() == "true",
     )
 }
+
 
 
 # Password validation
@@ -181,11 +186,21 @@ SPECTACULAR_SETTINGS = {
 }
 
 
+
 # Basic production security settings
 
 if not DEBUG:
-    SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "False").lower() == "true"
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = (
+        os.getenv("SECURE_SSL_REDIRECT", "False").lower() == "true"
+    )
+
+    SESSION_COOKIE_SECURE = (
+        os.getenv("SESSION_COOKIE_SECURE", "False").lower() == "true"
+    )
+
+    CSRF_COOKIE_SECURE = (
+        os.getenv("CSRF_COOKIE_SECURE", "False").lower() == "true"
+    )
+
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = "DENY"

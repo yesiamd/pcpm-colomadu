@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { apiRequest } from '../services/api'
+import { getImageUrl } from '../services/image'
 import './Agenda.css'
 
 function Agenda() {
@@ -101,7 +102,7 @@ function Agenda() {
               <article className="agenda-card" key={item.id}>
                 {item.gambar && (
                   <img
-                    src={item.gambar}
+                    src={getImageUrl(item.gambar)}
                     alt={`Dokumentasi ${item.nama_kegiatan}`}
                     className="agenda-image"
                     onError={(e) => {

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { apiRequest } from '../services/api'
+import { getImageUrl } from '../services/image'
 import './Layanan.css'
 
 function Layanan() {
@@ -78,7 +79,7 @@ function Layanan() {
                   >
                     {item.gambar ? (
                       <img
-                        src={item.gambar}
+                        src={getImageUrl(item.gambar)}
                         alt={item.nama}
                         className="layanan-image"
                       />
