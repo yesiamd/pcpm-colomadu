@@ -253,10 +253,11 @@ class Layanan(models.Model):
     deskripsi = models.TextField(blank=True)
 
     gambar = models.ImageField(
-        upload_to="layanan/",
-        blank=True,
-        null=True
-    )
+    storage=SupabaseStorage(),
+    upload_to="layanan/",
+    blank=True,
+    null=True
+)
 
     urutan = models.PositiveIntegerField(default=0)
     aktif = models.BooleanField(default=True)
