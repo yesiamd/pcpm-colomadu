@@ -1,0 +1,190 @@
+
+.layanan-page {
+  width: 100%;
+  color: #252525;
+}
+
+.layanan-container {
+  width: min(1120px, 90%);
+  margin: 0 auto;
+}
+
+.layanan-hero {
+  background: linear-gradient(120deg, #103d2a, #17613f);
+  color: white;
+  padding: 85px 0;
+}
+
+.layanan-eyebrow,
+.layanan-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.layanan-hero h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  margin: 16px 0;
+  font-weight: 800;
+}
+
+.layanan-hero p {
+  max-width: 650px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #e5eee8;
+}
+
+.layanan-section {
+  padding: 65px 0 85px;
+  background: #f8faf8;
+}
+
+.layanan-heading {
+  margin-bottom: 32px;
+}
+
+.layanan-label {
+  color: #23734b;
+}
+
+.layanan-heading h2 {
+  font-size: 30px;
+  margin: 10px 0;
+  color: #193c2b;
+}
+
+.layanan-heading p {
+  color: #6d756f;
+  line-height: 1.7;
+}
+
+.layanan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.layanan-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e7ece8;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.045);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.layanan-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+}
+
+.layanan-image-link {
+  display: block;
+  height: 215px;
+  overflow: hidden;
+  background: #e9efe9;
+}
+
+.layanan-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.layanan-image-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5eee7;
+  color: #285c3e;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.layanan-card-content {
+  padding: 22px;
+}
+
+.layanan-card-category {
+  color: #28754b;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.layanan-card-content h3 {
+  margin: 12px 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #1e3d2b;
+}
+
+.layanan-card-content p {
+  color: #69736c;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 75px;
+}
+
+.layanan-detail-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #217347;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.layanan-detail-link:hover {
+  color: #12452a;
+}
+
+.layanan-detail-link span {
+  margin-left: 5px;
+}
+
+.layanan-message {
+  padding: 35px 20px;
+  background: white;
+  border-radius: 10px;
+  text-align: center;
+  color: #68736b;
+}
+
+.layanan-error {
+  color: #b42318;
+}
+
+@media (max-width: 900px) {
+  .layanan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .layanan-hero {
+    padding: 60px 0;
+  }
+
+  .layanan-section {
+    padding: 45px 0 60px;
+  }
+
+  .layanan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .layanan-heading h2 {
+    font-size: 25px;
+  }
+
+  .layanan-image-link {
+    height: 200px;
+  }
+}

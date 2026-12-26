@@ -6,6 +6,7 @@ function MainLayout({ children }) {
     { label: 'Beranda', path: '/' },
     { label: 'Profil', path: '/profil' },
     { label: 'Bidang', path: '/bidang' },
+    { label: 'Layanan', path: '/layanan' },
     { label: 'Berita', path: '/berita' },
     { label: 'Agenda', path: '/agenda' },
     { label: 'Kontak', path: '/kontak' },

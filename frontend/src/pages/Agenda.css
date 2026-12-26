@@ -63,8 +63,19 @@
 .agenda-card {
   background: var(--white);
   border-radius: 8px;
-  padding: 25px;
+  overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.agenda-image {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.agenda-card-content {
+  padding: 25px;
 }
 
 .agenda-card h2 {
@@ -76,6 +87,7 @@
 .agenda-card-content > p {
   color: var(--text-muted);
   line-height: 1.6;
+  white-space: pre-line;
 }
 
 .agenda-detail {
@@ -100,5 +112,13 @@
 @media (max-width: 700px) {
   .agenda-list {
     grid-template-columns: 1fr;
+  }
+
+  .agenda-image {
+    height: 220px;
+  }
+
+  .agenda-card-content {
+    padding: 20px;
   }
 }

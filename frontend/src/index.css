@@ -1080,3 +1080,49 @@ main {
     width: 85px;
   }
 }
+
+
+/* ========================================
+   KHUSUS HERO HALAMAN BIDANG
+======================================== */
+
+.bidang-page .layanan-hero {
+  background: linear-gradient(
+    120deg,
+    var(--primary-red),
+    var(--dark-maroon)
+  );
+  color: var(--white);
+}
+
+.bidang-page .layanan-hero span {
+  color: var(--gold);
+}
+
+.bidang-page .layanan-hero h1,
+.bidang-page .layanan-hero p {
+  color: var(--white);
+}
+
+
+/* ========================================
+   KHUSUS HERO HALAMAN LAYANAN
+======================================== */
+
+.layanan-page:not(.bidang-page) .layanan-hero {
+  background: linear-gradient(
+    120deg,
+    var(--primary-red),
+    var(--dark-maroon)
+  );
+  color: var(--white);
+}
+
+.layanan-page:not(.bidang-page) .layanan-hero span {
+  color: var(--gold);
+}
+
+.layanan-page:not(.bidang-page) .layanan-hero h1,
+.layanan-page:not(.bidang-page) .layanan-hero p {
+  color: var(--white);
+}

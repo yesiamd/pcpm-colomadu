@@ -99,14 +99,44 @@ function Agenda() {
           <div className="agenda-list">
             {daftarAgenda.map((item) => (
               <article className="agenda-card" key={item.id}>
-                <h2>{item.nama_kegiatan}</h2>
-                <p>{item.deskripsi}</p>
-                <p><strong>Mulai:</strong> {formatTanggal(item.waktu_mulai)}</p>
-                <p><strong>Selesai:</strong> {formatTanggal(item.waktu_selesai)}</p>
-                <p><strong>Lokasi:</strong> {item.lokasi || '-'}</p>
-                {item.keterangan && (
-                  <p><strong>Keterangan:</strong> {item.keterangan}</p>
+                {item.gambar && (
+                  <img
+                    src={item.gambar}
+                    alt={`Dokumentasi ${item.nama_kegiatan}`}
+                    className="agenda-image"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none'
+                    }}
+                  />
                 )}
+
+                <div className="agenda-card-content">
+                  <h2>{item.nama_kegiatan}</h2>
+
+                  <p>{item.deskripsi}</p>
+
+                  <div className="agenda-detail">
+                    <p>
+                      <strong>Mulai:</strong>{' '}
+                      {formatTanggal(item.waktu_mulai)}
+                    </p>
+
+                    <p>
+                      <strong>Selesai:</strong>{' '}
+                      {formatTanggal(item.waktu_selesai)}
+                    </p>
+
+                    <p>
+                      <strong>Lokasi:</strong> {item.lokasi || '-'}
+                    </p>
+
+                    {item.keterangan && (
+                      <p>
+                        <strong>Keterangan:</strong> {item.keterangan}
+                      </p>
+                    )}
+                  </div>
+                </div>
               </article>
             ))}
           </div>

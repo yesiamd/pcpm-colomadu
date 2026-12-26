@@ -1,0 +1,157 @@
+
+.detail-layanan-page {
+  min-height: 70vh;
+  background: var(--light-bg, #f5f3f1);
+  color: #2b090c;
+  padding-bottom: 70px;
+}
+
+.detail-layanan-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+.detail-layanan-hero {
+  background: linear-gradient(120deg, #a52f3d, #2b090c);
+  color: #fff;
+  padding: 65px 20px;
+}
+
+.detail-layanan-back {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.detail-layanan-back:hover {
+  color: #ffcc24;
+}
+
+.detail-layanan-hero span {
+  display: block;
+  color: #ffcc24;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.detail-layanan-hero h1 {
+  font-size: 36px;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+
+.detail-layanan-hero p {
+  max-width: 700px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Content */
+.detail-layanan-section {
+  padding: 40px 20px;
+}
+
+.detail-layanan-content {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.detail-layanan-image {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+}
+
+.detail-layanan-body {
+  padding: 30px;
+}
+
+.detail-layanan-category {
+  font-size: 12px;
+  color: #a52f3d;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.detail-layanan-body h2 {
+  color: #2b090c;
+  font-size: 28px;
+  margin: 15px 0 25px;
+}
+
+.detail-layanan-description {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.detail-layanan-description p {
+  margin-bottom: 17px;
+}
+
+.detail-layanan-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 22px;
+  background: #a52f3d;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.detail-layanan-button:hover {
+  background: #2b090c;
+}
+
+/* Loading and Error */
+.detail-layanan-message {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+  padding: 30px;
+  color: #666;
+}
+
+.detail-layanan-message a {
+  color: #a52f3d;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .detail-layanan-hero {
+    padding: 45px 20px;
+  }
+
+  .detail-layanan-hero h1 {
+    font-size: 28px;
+  }
+
+  .detail-layanan-section {
+    padding: 30px 15px;
+  }
+
+  .detail-layanan-body {
+    padding: 22px;
+  }
+
+  .detail-layanan-body h2 {
+    font-size: 23px;
+  }
+}

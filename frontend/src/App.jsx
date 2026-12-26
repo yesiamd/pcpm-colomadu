@@ -8,6 +8,9 @@ import Profil from './pages/Profil.jsx'
 import Bidang from './pages/Bidang.jsx'
 import DetailBidang from './pages/DetailBidang.jsx'
 
+import Layanan from './pages/Layanan.jsx'
+import DetailLayanan from './pages/DetailLayanan.jsx'
+
 import Berita from './pages/Berita.jsx'
 import DetailBerita from './pages/DetailBerita.jsx'
 import Agenda from './pages/Agenda.jsx'
@@ -37,6 +40,16 @@ function App() {
         <Route
           path="/bidang/:slug"
           element={<MainLayout><DetailBidang /></MainLayout>}
+        />
+
+        <Route
+          path="/layanan"
+          element={<MainLayout><Layanan /></MainLayout>}
+        />
+
+        <Route
+          path="/layanan/:slug"
+          element={<MainLayout><DetailLayanan /></MainLayout>}
         />
 
         <Route

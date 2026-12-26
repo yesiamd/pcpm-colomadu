@@ -30,7 +30,7 @@ function Bidang() {
   }, [])
 
   return (
-    <div className="layanan-page">
+    <div className="bidang-page">
       <section className="layanan-hero">
         <div className="container">
           <span>ORGANISASI PCPM COLOMADU</span>

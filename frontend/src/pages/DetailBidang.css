@@ -6,20 +6,25 @@
 .detail-layanan-page {
   min-height: 70vh;
   padding-bottom: 70px;
-  background: #ffffff;
-  color: #292323;
+  background: var(--white);
+  color: var(--text-dark);
 }
 
 /* HERO SECTION */
 .detail-layanan-hero {
   padding: 85px 0;
-  background: #f5f3f1;
-  border-bottom: 4px solid #e5bd32;
+  background: linear-gradient(
+    120deg,
+    var(--primary-red),
+    var(--dark-maroon)
+  );
+  border-bottom: 4px solid var(--gold);
+  color: var(--white);
 }
 
 .detail-layanan-hero span {
   display: inline-block;
-  color: #a52f3d;
+  color: var(--gold);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -29,7 +34,7 @@
 .detail-layanan-hero h1 {
   max-width: 850px;
   margin: 20px 0;
-  color: #2b090c;
+  color: var(--white);
   font-size: 44px;
   font-weight: 800;
   line-height: 1.2;
@@ -38,7 +43,7 @@
 .detail-layanan-hero p {
   max-width: 750px;
   margin: 0;
-  color: #686060;
+  color: var(--white);
   font-size: 17px;
   line-height: 1.8;
 }
@@ -53,7 +58,7 @@
   display: inline-flex;
   align-items: center;
   margin-bottom: 35px;
-  color: #a52f3d;
+  color: var(--primary-red);
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
@@ -61,7 +66,7 @@
 }
 
 .detail-back:hover {
-  color: #e0b52b;
+  color: var(--dark-maroon);
 }
 
 /* JUDUL BAGIAN */
@@ -70,7 +75,7 @@
   margin-top: 40px;
   margin-bottom: 20px;
   padding-left: 15px;
-  color: #2b090c;
+  color: var(--dark-maroon);
   font-size: 25px;
   font-weight: 800;
 }
@@ -81,14 +86,14 @@
   left: 0;
   width: 5px;
   height: 28px;
-  background: #d4a91e;
+  background: var(--primary-red);
   border-radius: 5px;
   content: '';
 }
 
 /* TEKS INFORMASI */
 .detail-layanan-content > p {
-  color: #686060;
+  color: var(--text-muted);
   font-size: 16px;
   line-height: 1.7;
 }
@@ -103,29 +108,29 @@
 
 .detail-person-list article {
   padding: 25px;
-  background: #ffffff;
-  border: 1px solid #e9e3e1;
-  border-left: 4px solid #a52f3d;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary-red);
   border-radius: 12px;
-  box-shadow: 0 5px 18px rgba(43, 9, 12, 0.06);
+  box-shadow: 0 5px 18px rgba(37, 9, 11, 0.06);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .detail-person-list article:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(43, 9, 12, 0.12);
+  box-shadow: 0 10px 25px rgba(37, 9, 11, 0.12);
 }
 
 .detail-person-list article h3 {
   margin: 0 0 10px;
-  color: #2b090c;
+  color: var(--dark-maroon);
   font-size: 18px;
   font-weight: 700;
 }
 
 .detail-person-list article p {
   margin: 0;
-  color: #a52f3d;
+  color: var(--primary-red);
   font-size: 14px;
   font-weight: 600;
 }
