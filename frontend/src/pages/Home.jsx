@@ -110,7 +110,7 @@ function Home() {
                   <path d="M15 28h5M28 28h5M15 35h5M28 35h5" />
                 </svg>
               </span>
-              <h2>2025</h2>
+              <h2>2025-2029</h2>
               <p>Periode Kepengurusan</p>
             </div>
 
