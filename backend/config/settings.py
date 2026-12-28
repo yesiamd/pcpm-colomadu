@@ -122,24 +122,21 @@ SUPABASE_BUCKET = os.getenv("SUPABASE_BUCKET", "berita")
 # Email Configuration
 # Menggunakan konfigurasi MAILERS yang sudah digunakan proyek
 
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
-        "OPTIONS": {
-            "host": os.getenv("EMAIL_HOST", "smtp.gmail.com"),
-            "port": int(os.getenv("EMAIL_PORT", "587")),
-            "username": os.getenv("EMAIL_HOST_USER"),
-            "password": os.getenv("EMAIL_HOST_PASSWORD"),
-            "use_tls": os.getenv("EMAIL_USE_TLS", "True").lower() == "true",
-        },
-    },
-}
+# Email Configuration
+
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
+EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True").lower() == "true"
+
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
 
 DEFAULT_FROM_EMAIL = os.getenv(
     "DEFAULT_FROM_EMAIL",
     os.getenv("EMAIL_HOST_USER", "webmaster@localhost")
 )
-
 
 # CORS Configuration
 CORS_ALLOWED_ORIGINS = [
