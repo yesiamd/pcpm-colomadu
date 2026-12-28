@@ -1,3 +1,4 @@
+
 import os
 import uuid
 from pathlib import Path
@@ -9,25 +10,36 @@ from supabase import create_client
 
 @deconstructible
 class SupabaseStorage(Storage):
+
     def __init__(self):
-        supabase_url = os.getenv("SUPABASE_URL")
-        supabase_key = os.getenv("SUPABASE_SECRET_KEY")
+        self.supabase_url = os.getenv("SUPABASE_URL")
+        self.supabase_key = os.getenv("SUPABASE_SECRET_KEY")
         self.bucket = os.getenv("SUPABASE_BUCKET", "berita")
+        self._storage_client = None
 
-        if not supabase_url or not supabase_key:
-            raise ValueError("Konfigurasi Supabase belum lengkap.")
+    @property
+    def client(self):
+        if self._storage_client is None:
+            if not self.supabase_url or not self.supabase_key:
+                raise ValueError(
+                    "Konfigurasi Supabase belum lengkap."
+                )
 
-        self.client = create_client(supabase_url, supabase_key)
+            self._storage_client = create_client(
+                self.supabase_url,
+                self.supabase_key
+            )
+
+        return self._storage_client
 
     def _save(self, name, content):
         path = Path(name)
         filename = f"{uuid.uuid4().hex}_{path.name}"
         folder = str(path.parent)
 
-        if folder == ".":
-            storage_path = filename
-        else:
-            storage_path = f"{folder}/{filename}"
+        storage_path = (
+            filename if folder == "." else f"{folder}/{filename}"
+        )
 
         content_type = getattr(
             content,
