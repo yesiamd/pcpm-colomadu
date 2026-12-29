@@ -684,3 +684,176 @@ Proyek website PCPM Colomadu dikembangkan oleh mahasiswa sebagai bagian dari tug
 | 2. | [Nama anggota 2] | [Isi kontribusi yang benar-benar dikerjakan] |
 
 Pembagian tugas disesuaikan dengan kontribusi masing-masing anggota selama proses analisis, perancangan, implementasi, pengujian, dan dokumentasi website.
+
+## 14. Identitas PRM/AUM yang Dipilih
+
+Objek yang dipilih dalam pengembangan website ini adalah:
+
+| Keterangan | Informasi |
+|---|---|
+| Nama organisasi | Pimpinan Cabang Pemuda Muhammadiyah (PCPM) Colomadu |
+| Jenis organisasi | Organisasi otonom Muhammadiyah |
+| Wilayah | Kecamatan Colomadu, Kabupaten Karanganyar, Jawa Tengah |
+| Organisasi induk | Pimpinan Cabang Muhammadiyah (PCM) Colomadu |
+
+## 15. Penggunaan Ulang Kode dari Tugas 1
+
+Dalam pengembangan website PCPM Colomadu, penggunaan kembali kode dari Tugas 1 dicatat untuk menunjukkan bagian implementasi yang dikembangkan berdasarkan pekerjaan sebelumnya.
+
+| No. | Bagian Kode | Sumber dari Tugas 1 | Bentuk Penggunaan |
+|---|---|---|---|
+| 1. | [Nama file atau komponen] | [Repository/file Tugas 1] | [Jelaskan bagian yang digunakan kembali] |
+| 2. | [Nama file atau komponen] | [Repository/file Tugas 1] | [Jelaskan bagian yang digunakan kembali] |
+
+Apabila tidak terdapat kode dari Tugas 1 yang digunakan kembali, tuliskan: "Tidak terdapat penggunaan ulang kode dari Tugas 1. Implementasi website dikembangkan untuk kebutuhan proyek ini."
+
+## 16. Diagram Arsitektur Sistem Produksi
+
+Arsitektur website PCPM Colomadu menggunakan pemisahan frontend dan backend. Frontend berkomunikasi dengan backend melalui REST API, sedangkan backend mengakses database dan layanan penyimpanan objek.
+
+```mermaid
+flowchart TD
+    A[Pengunjung / Browser] --> B[Frontend React + Vite]
+    B --> C[Backend Django REST Framework]
+    C --> D[(Neon PostgreSQL)]
+    C --> E[Supabase Storage]
+
+    B -.-> F[Vercel - Frontend]
+    C -.-> G[Vercel - Backend]
+
+    F --- H[Domain Website]
+    G --- I[Domain API]
+```
+
+### 16.1 Platform dan Domain
+
+| Komponen | Platform | Domain/Alamat |
+|---|---|---|
+| Frontend | Vercel | https://pcpm-colomadu-web.vercel.app |
+| Backend API | Vercel | https://pcpm-colomadu-api.vercel.app |
+| Database | Neon | PostgreSQL |
+| Object Storage | Supabase | Supabase Storage |
+| Repository | GitHub | https://github.com/yesiamd/pcpm-colomadu |
+
+### 16.2 Alasan Pemilihan Platform
+
+- **Vercel:** digunakan untuk deployment frontend dan backend serta integrasi dengan repository GitHub.
+- **Neon:** digunakan sebagai layanan PostgreSQL berbasis cloud agar database dapat diakses oleh backend produksi.
+- **Supabase Storage:** digunakan untuk penyimpanan gambar dan file pendukung.
+- **GitHub:** digunakan untuk pengelolaan kode sumber dan riwayat perubahan proyek.
+
+## 17. Menjalankan Proyek Tanpa Docker
+
+Selain menggunakan Docker Compose, proyek dapat dijalankan secara terpisah melalui backend dan frontend.
+
+### 17.1 Menjalankan Backend dengan uv
+
+Masuk ke direktori backend:
+
+```bash
+cd backend
+```
+
+Instal dependensi:
+
+```bash
+uv sync
+```
+
+Jalankan migrasi database:
+
+```bash
+uv run python manage.py migrate
+```
+
+Jalankan server backend:
+
+```bash
+uv run python manage.py runserver
+```
+
+Backend dapat diakses melalui:
+
+```text
+http://127.0.0.1:8000/
+```
+
+Pastikan file environment backend telah disiapkan dan konfigurasi database sudah sesuai.
+
+### 17.2 Menjalankan Frontend dengan npm
+
+Buka terminal baru, kemudian masuk ke direktori frontend:
+
+```bash
+cd frontend
+```
+
+Instal dependensi:
+
+```bash
+npm install
+```
+
+Pastikan variabel `VITE_API_URL` pada file environment frontend mengarah ke alamat backend yang digunakan.
+
+Jalankan frontend:
+
+```bash
+npm run dev
+```
+
+Frontend dapat diakses melalui alamat yang ditampilkan oleh Vite pada terminal, umumnya:
+
+```text
+http://localhost:5173/
+```
+
+## 18. Informasi Domain dan Konfigurasi DNS
+
+Domain digunakan untuk menghubungkan alamat website dengan layanan deployment yang digunakan.
+
+Informasi domain dan konfigurasi DNS dicatat sebagai berikut:
+
+| No. | Host/Name | Type | Value/Target | Keterangan |
+|---|---|---|---|---|
+| 1. | @ | A | [Isi IP tujuan sesuai dashboard DNS] | Mengarahkan domain utama |
+| 2. | www | CNAME | [Isi target CNAME sesuai dashboard Vercel] | Mengarahkan subdomain www |
+| 3. | api | CNAME | [Isi target sesuai konfigurasi backend jika digunakan] | Mengarahkan subdomain API jika digunakan |
+
+Konfigurasi DNS harus disesuaikan dengan record yang benar-benar aktif pada penyedia domain dan platform deployment. Apabila suatu record tidak digunakan, baris tersebut dapat dihapus.
+
+## 19. Environment Variable dan Penyimpanan Token
+
+Konfigurasi aplikasi disimpan melalui environment variable agar informasi yang bersifat rahasia tidak dituliskan secara langsung pada kode sumber.
+
+Daftar variabel yang digunakan dapat dilihat pada file `.env.example` di repository. File `.env.example` hanya berisi nama variabel dan contoh nilai nonrahasia, sedangkan nilai sebenarnya disimpan pada file `.env` lokal atau pengaturan environment variable di dashboard platform deployment.
+
+Variabel yang perlu dikonfigurasi antara lain:
+
+| Variabel | Fungsi |
+|---|---|
+| `SECRET_KEY` | Secret key Django |
+| `DEBUG` | Mengatur mode debug Django |
+| `ALLOWED_HOSTS` | Mengatur host yang diizinkan |
+| `DATABASE_URL` | Alamat koneksi database PostgreSQL |
+| `CORS_ALLOWED_ORIGINS` | Mengatur origin frontend yang diizinkan |
+| `CSRF_TRUSTED_ORIGINS` | Mengatur origin yang dipercaya untuk CSRF |
+| `SUPABASE_URL` | Alamat proyek Supabase |
+| `SUPABASE_KEY` | Kredensial akses Supabase sesuai konfigurasi backend |
+| `SUPABASE_BUCKET` | Nama bucket penyimpanan gambar |
+
+Nama variabel di atas harus dicocokkan dengan implementasi aktual pada `.env.example` dan kode backend sebelum digunakan sebagai daftar final.
+
+### 19.1 Penyimpanan Token Autentikasi
+
+Autentikasi pada aplikasi menggunakan JSON Web Token (JWT). Token digunakan untuk mengakses layanan yang memerlukan autentikasi.
+
+Penyimpanan token pada sisi frontend mengikuti implementasi autentikasi yang digunakan pada aplikasi. Token tidak boleh dituliskan secara langsung pada kode sumber atau repository publik.
+
+## 20. Akun Demo untuk Penilaian
+
+Akun demo staf disediakan untuk membantu dosen melakukan pengujian fitur pengelolaan website.
+
+Informasi akun demo dikirimkan secara terpisah melalui media yang ditentukan oleh dosen dan tidak dicantumkan dalam repository GitHub.
+
+Kredensial akun demo tidak boleh dimasukkan ke dalam `README.md`, `.env.example`, maupun file lain yang dipublikasikan pada repository.
