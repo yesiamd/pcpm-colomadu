@@ -142,10 +142,8 @@ DEFAULT_FROM_EMAIL = os.getenv(
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
-        CORS_ALLOWED_ORIGINS = [
-        "https://pcpmcolomadu.my.id",
-        "https://www.pcpmcolomadu.my.id",
-]
+        "CORS_ALLOWED_ORIGINS",
+        "https://pcpmcolomadu.my.id,https://www.pcpmcolomadu.my.id,http://localhost:3000,http://localhost:5173"
     ).split(",")
     if origin.strip()
 ]
