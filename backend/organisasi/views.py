@@ -8,10 +8,11 @@ from rest_framework.permissions import AllowAny, IsAdminUser
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.mixins import CreateModelMixin
 from rest_framework.viewsets import GenericViewSet
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view
 from rest_framework.response import Response
 from rest_framework.throttling import AnonRateThrottle
 from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
+
 
 from .models import (
     ProfilOrganisasi,
@@ -169,3 +170,19 @@ class TautanTerkaitViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = TautanTerkait.objects.all()
     serializer_class = TautanTerkaitSerializer
     permission_classes = [AllowAny]
+
+@api_view(["GET"])
+def api_home(request):
+    return Response({
+        "nama": "Backend API PCPM Colomadu",
+        "status": "Aktif",
+        "deskripsi": "REST API untuk website PCPM Colomadu",
+        "endpoint": {
+            "api": "/api/",
+            "berita": "/api/berita/",
+            "bidang": "/api/bidang/",
+            "agenda": "/api/agenda/",
+            "swagger": "/api/docs/",
+            "admin": "/admin/",
+        }
+    })
